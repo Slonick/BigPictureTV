@@ -1,4 +1,5 @@
 pub const CURRENT: &str = env!("CARGO_PKG_VERSION");
+const MINUTE: u64 = 60;
 
 pub fn parse(text: &str) -> Option<[u32; 3]> {
     let text = text.trim().trim_start_matches(['v', 'V']);
@@ -65,25 +66,54 @@ fn string_values(json: &str, key: &str) -> Vec<String> {
 pub struct Release {
     pub version: String,
     pub download_url: String,
-    /// `None` for a release that was not signed.
-    pub signature_url: Option<String>,
+    pub signature_url: String,
 }
 
-/// Picks the version and the `.exe` download out of GitHub's "latest release"
-/// answer. The address must point at this project's releases.
-pub fn parse_release(json: &str, downloads_prefix: &str) -> Option<Release> {
-    let tag = string_values(json, "tag_name").into_iter().next()?;
-    parse(&tag)?;
+#[derive(Debug, PartialEq, Eq)]
+pub enum Latest {
+    Release(Release),
+    /// There is no release yet, or GitHub is still building its files.
+    NotReady,
+    /// GitHub accepts no more requests from this address for now.
+    Limited,
+    Unknown,
+}
+
+/// Reads GitHub's answer about the latest release. The downloads must point at
+/// this project's releases.
+pub fn latest(status: u32, json: &str, limit_reset: Option<u64>, downloads_prefix: &str) -> Latest {
+    match status {
+        200 => {}
+        404 => return Latest::NotReady,
+        403 | 429 if limit_reset.is_some() => return Latest::Limited,
+        _ => return Latest::Unknown,
+    }
+    let Some(tag) = string_values(json, "tag_name").into_iter().next().filter(|tag| parse(tag).is_some()) else {
+        return Latest::Unknown;
+    };
     let downloads: Vec<String> = string_values(json, "browser_download_url")
         .into_iter()
         .filter(|url| url.starts_with(downloads_prefix))
         .collect();
     let ending = |ending: &str| downloads.iter().find(|url| url.to_lowercase().ends_with(ending)).cloned();
-    Some(Release {
-        version: tag.trim_start_matches(['v', 'V']).to_string(),
-        download_url: ending(".exe")?,
-        signature_url: ending(".exe.sig"),
-    })
+    match (ending(".exe"), ending(".exe.sig")) {
+        (Some(download_url), Some(signature_url)) => Latest::Release(Release {
+            version: tag.trim_start_matches(['v', 'V']).to_string(),
+            download_url,
+            signature_url,
+        }),
+        _ => Latest::NotReady,
+    }
+}
+
+/// How many seconds the answer to a check stays good enough. GitHub allows 60
+/// requests an hour and says when it starts counting anew.
+pub fn pause(status: u32, limit_reset: Option<u64>, now: u64) -> u64 {
+    match (status, limit_reset) {
+        (0, _) => 0,
+        (403 | 429, Some(reset)) => reset.saturating_sub(now).clamp(MINUTE, 60 * MINUTE),
+        _ => 2 * MINUTE,
+    }
 }
 
 #[cfg(test)]
@@ -125,29 +155,57 @@ mod tests {
 
     const PREFIX: &str = "https://github.com/Slonick/BigPictureTV/releases/download/";
 
-    #[test]
-    fn reads_a_release() {
-        let release = parse_release(SAMPLE, PREFIX).unwrap();
-        assert_eq!(release.version, "2.1.0");
-        assert_eq!(
-            release.download_url,
-            "https://github.com/Slonick/BigPictureTV/releases/download/v2.1.0/BigPictureTV.exe"
-        );
-        assert_eq!(release.signature_url, None);
-        let signature = format!("{PREFIX}v2.1.0/BigPictureTV.exe.sig");
-        let signed = SAMPLE.replace("notes.txt\"}", &format!("notes.txt\"}}, {{\"browser_download_url\": \"{signature}\"}}"));
-        let release = parse_release(&signed, PREFIX).unwrap();
-        assert_eq!(release.signature_url, Some(signature));
-        assert!(release.download_url.ends_with("/BigPictureTV.exe"));
+    fn signed() -> String {
+        SAMPLE.replace("notes.txt\"}", &format!("notes.txt\"}}, {{\"browser_download_url\": \"{PREFIX}v2.1.0/BigPictureTV.exe.sig\"}}"))
     }
 
     #[test]
-    fn refuses_odd_releases() {
-        assert_eq!(parse_release("{}", PREFIX), None);
-        assert_eq!(parse_release(r#"{"tag_name":"nightly"}"#, PREFIX), None);
-        assert_eq!(parse_release(r#"{"tag_name":"v2.1.0","assets":[]}"#, PREFIX), None);
-        let elsewhere = SAMPLE.replace("https://github.com/Slonick/", "https://example.com/");
-        assert_eq!(parse_release(&elsewhere, PREFIX), None);
+    fn reads_a_release() {
+        let release = Release {
+            version: "2.1.0".into(),
+            download_url: format!("{PREFIX}v2.1.0/BigPictureTV.exe"),
+            signature_url: format!("{PREFIX}v2.1.0/BigPictureTV.exe.sig"),
+        };
+        assert_eq!(latest(200, &signed(), Some(1), PREFIX), Latest::Release(release));
+    }
+
+    #[test]
+    fn waits_for_the_files_of_a_release() {
+        assert_eq!(latest(404, "", None, PREFIX), Latest::NotReady);
+        assert_eq!(latest(200, r#"{"tag_name":"v2.1.0","assets":[]}"#, None, PREFIX), Latest::NotReady);
+        assert_eq!(latest(200, SAMPLE, None, PREFIX), Latest::NotReady);
+        let elsewhere = signed().replace("https://github.com/Slonick/", "https://example.com/");
+        assert_eq!(latest(200, &elsewhere, None, PREFIX), Latest::NotReady);
+    }
+
+    #[test]
+    fn refuses_odd_answers() {
+        assert_eq!(latest(200, "{}", None, PREFIX), Latest::Unknown);
+        assert_eq!(latest(200, r#"{"tag_name":"nightly"}"#, None, PREFIX), Latest::Unknown);
+        assert_eq!(latest(0, "", None, PREFIX), Latest::Unknown);
+        assert_eq!(latest(500, &signed(), Some(1), PREFIX), Latest::Unknown);
+    }
+
+    #[test]
+    fn respects_the_limit_of_github() {
+        assert_eq!(latest(403, "", Some(1), PREFIX), Latest::Limited);
+        assert_eq!(latest(429, "", Some(1), PREFIX), Latest::Limited);
+        // A proxy or a firewall can refuse too.
+        assert_eq!(latest(403, "", None, PREFIX), Latest::Unknown);
+
+        assert_eq!(pause(403, Some(5000), 4000), 1000);
+        assert_eq!(pause(429, Some(5000), 4000), 1000);
+        // The clock of the PC can be wrong.
+        assert_eq!(pause(403, Some(5000), 6000), 60);
+        assert_eq!(pause(403, Some(50_000), 4000), 3600);
+    }
+
+    #[test]
+    fn repeated_checks_reuse_the_answer() {
+        assert_eq!(pause(200, Some(5000), 4000), 120);
+        assert_eq!(pause(403, None, 4000), 120);
+        // Without a connection the next try costs nothing.
+        assert_eq!(pause(0, None, 4000), 0);
     }
 
     #[test]
