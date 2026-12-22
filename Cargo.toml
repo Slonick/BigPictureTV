@@ -1,6 +1,6 @@
 [package]
 name = "bigpicturetv"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 description = "Switches displays, audio and more when Steam Big Picture starts"
 license = "GPL-3.0-only"

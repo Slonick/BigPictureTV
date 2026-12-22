@@ -68,6 +68,26 @@ BigPictureTV checks this repository for a new release once a day and tells you w
 
 To update by hand, exit the app from the tray menu and replace `BigPictureTV.exe` with the new one. The `.sig` file in a release is only for the app itself.
 
+## Removing the app
+
+Turn off **Start with Windows** on the General page, exit the app from the tray menu and delete its folder. The app keeps nothing outside that folder except the start-up entry.
+
+## Privacy
+
+BigPictureTV has no analytics and sends no data about you or your PC to its author. It connects to other systems only in these cases:
+
+- **Updates.** Once a day it asks GitHub for the latest release of this repository. When you press **Install update**, it downloads that release. As with any download, GitHub sees your IP address.
+- **Home Assistant.** If you turn it on, the app connects to the MQTT broker that you entered and tells it whether game mode is on.
+- **Report a problem.** The button opens a form on GitHub in your browser. Nothing is sent until you submit it.
+
+## Code signing policy
+
+The project is applying for free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org). Until that is granted, releases carry no Windows signature, and Windows or an antivirus may warn about them.
+
+- Author, reviewer and approver: [Slonick](https://github.com/Slonick)
+- Only programs that GitHub Actions built from this repository will be signed, and every release will be approved by hand.
+- What the app sends to other systems is described under [Privacy](#privacy).
+
 ## If something goes wrong
 
 - **The TV shows no picture.** Press the shortcut you set on the Hotkeys page to return to the desktop.
