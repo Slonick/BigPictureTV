@@ -1,0 +1,26 @@
+<!-- One setting inside a card that has several. -->
+<Border
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Style="{StaticResource RowStyle}">
+    <Grid ColumnSpacing="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center" Spacing="2">
+            <TextBlock Text="{TemplateBinding Header}" TextWrapping="Wrap" />
+            <TextBlock
+                x:Load="{TemplateBinding Description}"
+                Style="{StaticResource DescriptionStyle}"
+                Text="{TemplateBinding Description}" />
+        </StackPanel>
+        <StackPanel
+            Grid.Column="1"
+            VerticalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="8">
+            <ContentPresenter Content="{TemplateBinding Content}" />
+        </StackPanel>
+    </Grid>
+</Border>

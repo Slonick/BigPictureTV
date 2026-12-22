@@ -1,0 +1,10 @@
+[package]
+name = "bptv-bindgen"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+windows-bindgen = "0.104"

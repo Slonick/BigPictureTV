@@ -1,0 +1,88 @@
+<ScrollViewer
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:BigPictureTV"
+    x:Name="PageGeneral"
+    VerticalScrollBarVisibility="Auto"
+    Visibility="Collapsed">
+    <Grid Padding="36,20,36,36">
+        <StackPanel MaxWidth="1000" Spacing="4">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="tr(page):General" />
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard
+                    x:Name="Status"
+                    Description=""
+                    Glyph="&#xE7F4;"
+                    Header="">
+                    <Button x:Name="ToggleMode" />
+                </local:SettingsCard>
+            </Border>
+            <InfoBar
+                x:Name="WaitingNotice"
+                Title="tr:Waiting for a display"
+                IsClosable="False"
+                Message="tr:A selected display is unavailable. BigPictureTV will switch automatically when it’s ready."
+                Severity="Informational" />
+            <InfoBar
+                x:Name="DisplaysNotice"
+                Title="tr:Could not switch displays"
+                Message="tr:BigPictureTV couldn’t save the current display layout. The displays stayed as they were. Audio and other actions were unaffected."
+                Severity="Warning" />
+            <InfoBar
+                x:Name="ModeNotice"
+                Title="tr:Display mode unchanged"
+                Message="tr:Windows couldn’t apply the selected resolution or refresh rate. Try different values in Display."
+                Severity="Warning" />
+            <InfoBar
+                x:Name="RestoringNotice"
+                Title="tr:Restoring desktop settings…"
+                Severity="Informational" />
+
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard
+                    Description="tr:Opening this window starts game mode."
+                    Glyph="&#xE7FC;"
+                    Header="tr:Game window">
+                    <TextBox
+                        x:Name="CustomTitle"
+                        Width="200"
+                        PlaceholderText="tr:Part of the window title" />
+                    <ComboBox x:Name="GameWindow" MinWidth="200">
+                        <x:String>Steam Big Picture</x:String>
+                        <x:String>Playnite</x:String>
+                        <ComboBoxItem Content="tr(game window):Custom" />
+                    </ComboBox>
+                </local:SettingsCard>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard
+                    Description="tr:BigPictureTV clicks the Big Picture window only when it’s in the foreground."
+                    Glyph="&#xE768;"
+                    Header="tr:Skip the Big Picture intro">
+                    <ToggleSwitch x:Name="SkipIntro" />
+                </local:SettingsCard>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard
+                    Description="tr:Game mode won’t start automatically during a Sunshine stream."
+                    Glyph="&#xE7F4;"
+                    Header="tr:Stay on desktop while streaming">
+                    <ToggleSwitch x:Name="StayOnDesktop" />
+                </local:SettingsCard>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard
+                    Description="tr:Start in the system tray without opening the settings window."
+                    Glyph="&#xE7E8;"
+                    Header="tr:Start with Windows">
+                    <ToggleSwitch x:Name="StartWithWindows" />
+                </local:SettingsCard>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard Glyph="&#xE774;" Header="tr:Language">
+                    <ComboBox x:Name="AppLanguage" MinWidth="200" />
+                </local:SettingsCard>
+            </Border>
+        </StackPanel>
+    </Grid>
+</ScrollViewer>

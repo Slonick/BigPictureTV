@@ -1,0 +1,675 @@
+# Written by the test `the_template_is_up_to_date`. Do not edit.
+msgid ""
+msgstr ""
+"Project-Id-Version: BigPictureTV\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/app.rs
+msgid "BigPictureTV {version} is available"
+msgstr ""
+
+#: src/app.rs
+msgid "Open About to install the update."
+msgstr ""
+
+#: src/app.rs src/ui/pages.rs
+msgid "Could not install the update"
+msgstr ""
+
+#: src/app.rs
+msgid "BigPictureTV could not start."
+msgstr ""
+
+#: src/app.rs
+msgid "Open the download page now?"
+msgstr ""
+
+#: src/app.rs
+msgid "BigPictureTV needs Windows 11."
+msgstr ""
+
+#: src/app.rs
+msgid "BigPictureTV requires the Windows App Runtime, a free component from Microsoft."
+msgstr ""
+
+#: src/mqtt.rs
+msgid "Invalid server name or address: {host}"
+msgstr ""
+
+#: src/mqtt.rs
+msgid "Server {host} not found"
+msgstr ""
+
+#. {reason} is a message from Windows, for example "Access is denied."
+#: src/mqtt.rs
+msgid "Could not connect to {address}: {reason}"
+msgstr ""
+
+#: src/mqtt.rs
+msgid "{address} does not accept encrypted connections. Check the TLS port on your broker."
+msgstr ""
+
+#. {reason} is a technical name such as "Untrusted" or "Expired".
+#: src/mqtt.rs
+msgid "Windows does not trust the broker certificate ({reason})"
+msgstr ""
+
+#: src/mqtt.rs
+msgid "No response from the broker"
+msgstr ""
+
+#: src/mqtt.rs
+msgid "The server is not an MQTT broker"
+msgstr ""
+
+#: src/mqtt.rs
+msgid "The broker does not support this MQTT version"
+msgstr ""
+
+#: src/mqtt.rs
+msgid "The broker rejected the client ID"
+msgstr ""
+
+#: src/mqtt.rs
+msgid "The broker is unavailable"
+msgstr ""
+
+#: src/mqtt.rs
+msgid "Wrong user name or password"
+msgstr ""
+
+#: src/mqtt.rs
+msgid "This account cannot connect to the broker"
+msgstr ""
+
+#: src/mqtt.rs
+msgid "The broker refused the connection (code {code})"
+msgstr ""
+
+#: src/mqtt.rs
+msgid "Connection lost. Reconnecting…"
+msgstr ""
+
+#: src/tray.rs src/ui/pages.rs
+msgid "Game mode"
+msgstr ""
+
+#: src/tray.rs src/ui/pages.rs
+msgid "Desktop mode"
+msgstr ""
+
+#: src/tray.rs src/ui/pages.rs src/xaml/HotkeysPage.xaml
+msgid "Return to desktop"
+msgstr ""
+
+#: src/tray.rs
+msgid "Start game mode"
+msgstr ""
+
+#: src/tray.rs
+msgid "Settings"
+msgstr ""
+
+#: src/tray.rs
+msgid "Exit and return to desktop"
+msgstr ""
+
+#: src/tray.rs
+msgid "Exit"
+msgstr ""
+
+#: src/ui/display_rows.rs
+msgid "Not connected"
+msgstr ""
+
+#: src/ui/display_rows.rs
+msgid "Active"
+msgstr ""
+
+#: src/ui/display_rows.rs
+msgid "Main display in game mode"
+msgstr ""
+
+#: src/ui/display_rows.rs
+msgid "Keep current"
+msgstr ""
+
+#: src/ui/display_rows.rs
+msgid "{rate} Hz"
+msgstr ""
+
+#: src/ui/hotkeys.rs
+msgid "Press a shortcut or Esc to cancel"
+msgstr ""
+
+#: src/ui/hotkeys.rs
+msgctxt "hotkey"
+msgid "Add"
+msgstr ""
+
+#: src/ui/hotkeys.rs
+msgid "Set shortcut"
+msgstr ""
+
+#: src/ui/hotkeys.rs
+msgid "Another app uses {keys}. Choose a different shortcut."
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Allow commands without encryption?"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Someone on your network could read the broker password and turn game mode on or off on this PC."
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Allow"
+msgstr ""
+
+#: src/ui/pages.rs src/xaml/ActionsPage.xaml
+msgid "If BigPictureTV closes Discord, it reopens it when you return to the desktop."
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Discord is not installed"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Use Windows language"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Your game settings are active."
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Game mode starts when you open the selected window."
+msgstr ""
+
+#. {window} is the name of a program, for example "Playnite".
+#: src/ui/pages.rs
+msgid "Game mode starts when you open {window}."
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Try game mode"
+msgstr ""
+
+#. {items} is a list such as "audio output and Night Light".
+#: src/ui/pages.rs
+msgid "The previous session ended unexpectedly. Restoring: {items}."
+msgstr ""
+
+#: src/ui/pages.rs
+msgctxt "MQTT"
+msgid "Turned off"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Enter the MQTT broker address to connect."
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Connecting…"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Connected"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Connection failed: {reason}"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Windows could not encrypt the password. You’ll need to enter it again the next time you start BigPictureTV."
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "BigPictureTV checks for updates daily."
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Checking for updates…"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "You have the latest version."
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Version {version} is available"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Downloading version {version}…"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Could not check for updates"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Could not verify the signature of update {new}. Your current version is still installed."
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Install update"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Try again"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Check for updates"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Reset all settings?"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "This will replace your settings in every section with the defaults. You can’t undo this change."
+msgstr ""
+
+#: src/ui/pages.rs src/xaml/AboutPage.xaml
+msgid "Reset"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Cancel"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Disconnected device"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Automatic (TV via HDMI)"
+msgstr ""
+
+#: src/ui/pages.rs
+msgid "Previous audio devices"
+msgstr ""
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "Night Light"
+msgstr ""
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "power plan"
+msgstr ""
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "displays"
+msgstr ""
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "audio output"
+msgstr ""
+
+#. Joins the last part of a list, such as "displays, HDR" and "audio output".
+#: src/xaml/mod.rs
+msgid "{items} and {next}"
+msgstr ""
+
+#. Joins the parts of a list before the last one, such as "displays" and "HDR".
+#: src/xaml/mod.rs
+msgid "{items}, {next}"
+msgstr ""
+
+#: src/xaml/mod.rs
+msgid "Version {version}"
+msgstr ""
+
+#: src/xaml/MainWindow.xaml src/xaml/GeneralPage.xaml
+msgctxt "page"
+msgid "General"
+msgstr ""
+
+#: src/xaml/MainWindow.xaml src/xaml/AudioPage.xaml
+msgctxt "page"
+msgid "Audio"
+msgstr ""
+
+#: src/xaml/MainWindow.xaml src/xaml/DisplayPage.xaml
+msgctxt "page"
+msgid "Display"
+msgstr ""
+
+#: src/xaml/MainWindow.xaml src/xaml/ActionsPage.xaml
+msgctxt "page"
+msgid "Actions"
+msgstr ""
+
+#: src/xaml/MainWindow.xaml src/xaml/HotkeysPage.xaml
+msgctxt "page"
+msgid "Hotkeys"
+msgstr ""
+
+#: src/xaml/MainWindow.xaml src/xaml/AboutPage.xaml
+msgctxt "page"
+msgid "About"
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "Waiting for a display"
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "A selected display is unavailable. BigPictureTV will switch automatically when it’s ready."
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "Could not switch displays"
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "BigPictureTV couldn’t save the current display layout. The displays stayed as they were. Audio and other actions were unaffected."
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "Display mode unchanged"
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "Windows couldn’t apply the selected resolution or refresh rate. Try different values in Display."
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "Restoring desktop settings…"
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "Opening this window starts game mode."
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "Game window"
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "Part of the window title"
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgctxt "game window"
+msgid "Custom"
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "BigPictureTV clicks the Big Picture window only when it’s in the foreground."
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "Skip the Big Picture intro"
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "Game mode won’t start automatically during a Sunshine stream."
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "Stay on desktop while streaming"
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "Start in the system tray without opening the settings window."
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "Start with Windows"
+msgstr ""
+
+#: src/xaml/GeneralPage.xaml
+msgid "Language"
+msgstr ""
+
+#: src/xaml/AudioPage.xaml
+msgid "Change the default audio device when you switch modes."
+msgstr ""
+
+#: src/xaml/AudioPage.xaml
+msgid "Switch audio output"
+msgstr ""
+
+#: src/xaml/AudioPage.xaml
+msgid "Automatic sends audio to the TV selected under Display."
+msgstr ""
+
+#: src/xaml/AudioPage.xaml
+msgid "In game mode"
+msgstr ""
+
+#. "Sound" and "calls" are the two default playback devices Windows knows.
+#: src/xaml/AudioPage.xaml
+msgid "Choose Previous audio devices to restore separate outputs for sound and calls."
+msgstr ""
+
+#. "Sound" and "calls" are the two default playback devices Windows knows.
+#: src/xaml/AudioPage.xaml
+msgid "On desktop"
+msgstr ""
+
+#: src/xaml/DisplayPage.xaml
+msgid "Switch between your game and desktop display layouts."
+msgstr ""
+
+#: src/xaml/DisplayPage.xaml
+msgid "Switch displays"
+msgstr ""
+
+#: src/xaml/DisplayPage.xaml
+msgid "Keep the Windows resolution and refresh rate or choose different values for each display."
+msgstr ""
+
+#: src/xaml/DisplayPage.xaml
+msgid "Displays in game mode"
+msgstr ""
+
+#: src/xaml/DisplayPage.xaml
+msgid "No displays found"
+msgstr ""
+
+#: src/xaml/ActionsPage.xaml
+msgid "HDR applies to active game displays. Each display returns to its previous HDR setting afterward."
+msgstr ""
+
+#: src/xaml/ActionsPage.xaml
+msgid "Turn on HDR"
+msgstr ""
+
+#: src/xaml/ActionsPage.xaml
+msgid "Turn off Night Light"
+msgstr ""
+
+#: src/xaml/ActionsPage.xaml
+msgid "Use the High performance power plan"
+msgstr ""
+
+#: src/xaml/ActionsPage.xaml
+msgid "Music and videos stay paused when you return to the desktop."
+msgstr ""
+
+#: src/xaml/ActionsPage.xaml
+msgid "Pause music and videos"
+msgstr ""
+
+#: src/xaml/ActionsPage.xaml
+msgid "Close Discord"
+msgstr ""
+
+#: src/xaml/HotkeysPage.xaml
+msgid "Global shortcut"
+msgstr ""
+
+#: src/xaml/HotkeysPage.xaml
+msgid "Works even if the TV screen is blank. Pressing it again won’t restart game mode."
+msgstr ""
+
+#: src/xaml/HotkeysPage.xaml
+msgid "Shortcuts for other apps"
+msgstr ""
+
+#: src/xaml/HotkeysPage.xaml
+msgid "No shortcuts added"
+msgstr ""
+
+#: src/xaml/HotkeysPage.xaml
+msgid "When game mode starts"
+msgstr ""
+
+#: src/xaml/HotkeysPage.xaml
+msgid "When returning to desktop"
+msgstr ""
+
+#: src/xaml/HotkeysPage.xaml
+msgid "BigPictureTV can’t undo actions triggered by shortcuts in other apps."
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Home Assistant shows whether game mode is on. The sensor is unavailable when BigPictureTV is closed."
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Publish game mode status over MQTT"
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Enter the connection details for your MQTT broker."
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "MQTT broker"
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Address and port"
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "For example 192.168.1.10"
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Without encryption, others on your network could read your username and password."
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Encrypt the connection (TLS)"
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "How to configure TLS on the MQTT broker"
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Leave both fields blank if your broker allows anonymous access."
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Sign-in"
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Username"
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Password"
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Test connection"
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Advanced"
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Configure the sensor name, MQTT topics and remote control."
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "This name appears in Home Assistant."
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Sensor name"
+msgstr ""
+
+#. "<base>" stands for the "Base topic" field. Translate the word in the brackets, keep "/state".
+#: src/xaml/HomeAssistantPage.xaml
+msgid "BigPictureTV publishes the current mode to <base>/state."
+msgstr ""
+
+#. "<base>" stands for the "Base topic" field. Translate the word in the brackets, keep "/state".
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Base topic"
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Use the same MQTT discovery prefix as in Home Assistant."
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Discovery prefix"
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Turn game mode on or off remotely."
+msgstr ""
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Allow commands from Home Assistant"
+msgstr ""
+
+#: src/xaml/AboutPage.xaml
+msgid "Updates"
+msgstr ""
+
+#: src/xaml/AboutPage.xaml
+msgid "Review the app and Windows versions and your settings before posting publicly on GitHub. The MQTT broker address and credentials are omitted."
+msgstr ""
+
+#: src/xaml/AboutPage.xaml
+msgid "Report a problem"
+msgstr ""
+
+#: src/xaml/AboutPage.xaml
+msgid "Open form"
+msgstr ""
+
+#: src/xaml/AboutPage.xaml
+msgid "Restore the default settings for all sections."
+msgstr ""
+
+#: src/xaml/AboutPage.xaml
+msgid "Reset all settings"
+msgstr ""
+
+#: src/xaml/DisplayRow.xaml
+msgid "Resolution"
+msgstr ""
+
+#: src/xaml/DisplayRow.xaml
+msgid "Refresh rate"
+msgstr ""
+
+#: src/xaml/DisplayRow.xaml
+msgid "Turned off in game mode"
+msgstr ""
+
+#: src/xaml/HotkeyRow.xaml src/xaml/ShortcutKeys.xaml
+msgctxt "hotkey"
+msgid "Remove"
+msgstr ""

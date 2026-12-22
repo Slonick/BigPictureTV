@@ -1,0 +1,48 @@
+<ScrollViewer
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:BigPictureTV"
+    x:Name="PageActions"
+    VerticalScrollBarVisibility="Auto"
+    Visibility="Collapsed">
+    <Grid Padding="36,20,36,36">
+        <StackPanel MaxWidth="1000" Spacing="4">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="tr(page):Actions" />
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard
+                    Description="tr:HDR applies to active game displays. Each display returns to its previous HDR setting afterward."
+                    Glyph="&#xE706;"
+                    Header="tr:Turn on HDR">
+                    <ToggleSwitch x:Name="Hdr" />
+                </local:SettingsCard>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard Glyph="&#xE708;" Header="tr:Turn off Night Light">
+                    <ToggleSwitch x:Name="NightLight" />
+                </local:SettingsCard>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard Glyph="&#xE945;" Header="tr:Use the High performance power plan">
+                    <ToggleSwitch x:Name="PowerPlan" />
+                </local:SettingsCard>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard
+                    Description="tr:Music and videos stay paused when you return to the desktop."
+                    Glyph="&#xE769;"
+                    Header="tr:Pause music and videos">
+                    <ToggleSwitch x:Name="PauseMedia" />
+                </local:SettingsCard>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard
+                    x:Name="Discord"
+                    Description="tr:If BigPictureTV closes Discord, it reopens it when you return to the desktop."
+                    Glyph="&#xE8BD;"
+                    Header="tr:Close Discord">
+                    <ToggleSwitch x:Name="CloseDiscord" />
+                </local:SettingsCard>
+            </Border>
+        </StackPanel>
+    </Grid>
+</ScrollViewer>

@@ -1,0 +1,675 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BigPictureTV\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/app.rs
+msgid "BigPictureTV {version} is available"
+msgstr "BigPictureTV {version} พร้อมให้ติดตั้งแล้ว"
+
+#: src/app.rs
+msgid "Open About to install the update."
+msgstr "เปิดหน้าเกี่ยวกับเพื่อติดตั้งการอัปเดต"
+
+#: src/app.rs src/ui/pages.rs
+msgid "Could not install the update"
+msgstr "ไม่สามารถติดตั้งการอัปเดตได้"
+
+#: src/app.rs
+msgid "BigPictureTV could not start."
+msgstr "ไม่สามารถเริ่ม BigPictureTV ได้"
+
+#: src/app.rs
+msgid "Open the download page now?"
+msgstr "ต้องการเปิดหน้าดาวน์โหลดตอนนี้หรือไม่"
+
+#: src/app.rs
+msgid "BigPictureTV needs Windows 11."
+msgstr "BigPictureTV ต้องใช้ Windows 11"
+
+#: src/app.rs
+msgid "BigPictureTV requires the Windows App Runtime, a free component from Microsoft."
+msgstr "BigPictureTV ต้องใช้ Windows App Runtime ซึ่งเป็นส่วนประกอบฟรีจาก Microsoft"
+
+#: src/mqtt.rs
+msgid "Invalid server name or address: {host}"
+msgstr "\"{host}\" ไม่ใช่ชื่อหรือที่อยู่ของเซิร์ฟเวอร์"
+
+#: src/mqtt.rs
+msgid "Server {host} not found"
+msgstr "ไม่พบ {host}"
+
+#. {reason} is a message from Windows, for example "Access is denied."
+#: src/mqtt.rs
+msgid "Could not connect to {address}: {reason}"
+msgstr "ไม่สามารถเชื่อมต่อกับ {address}: {reason}"
+
+#: src/mqtt.rs
+msgid "{address} does not accept encrypted connections. Check the TLS port on your broker."
+msgstr "{address} ไม่รับการเชื่อมต่อที่เข้ารหัส โปรดตรวจสอบพอร์ต TLS ของโบรกเกอร์"
+
+#. {reason} is a technical name such as "Untrusted" or "Expired".
+#: src/mqtt.rs
+msgid "Windows does not trust the broker certificate ({reason})"
+msgstr "Windows ไม่เชื่อถือใบรับรองของโบรกเกอร์ ({reason})"
+
+#: src/mqtt.rs
+msgid "No response from the broker"
+msgstr "โบรกเกอร์ไม่ตอบสนอง"
+
+#: src/mqtt.rs
+msgid "The server is not an MQTT broker"
+msgstr "เซิร์ฟเวอร์นี้ไม่ใช่โบรกเกอร์ MQTT"
+
+#: src/mqtt.rs
+msgid "The broker does not support this MQTT version"
+msgstr "โบรกเกอร์ไม่รองรับโพรโทคอลเวอร์ชันนี้"
+
+#: src/mqtt.rs
+msgid "The broker rejected the client ID"
+msgstr "โบรกเกอร์ปฏิเสธรหัสไคลเอ็นต์"
+
+#: src/mqtt.rs
+msgid "The broker is unavailable"
+msgstr "โบรกเกอร์ไม่พร้อมใช้งาน"
+
+#: src/mqtt.rs
+msgid "Wrong user name or password"
+msgstr "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"
+
+#: src/mqtt.rs
+msgid "This account cannot connect to the broker"
+msgstr "ผู้ใช้นี้ไม่ได้รับอนุญาตให้เชื่อมต่อ"
+
+#: src/mqtt.rs
+msgid "The broker refused the connection (code {code})"
+msgstr "โบรกเกอร์ปฏิเสธการเชื่อมต่อ (รหัส {code})"
+
+#: src/mqtt.rs
+msgid "Connection lost. Reconnecting…"
+msgstr "การเชื่อมต่อขาดหาย กำลังลองอีกครั้ง…"
+
+#: src/tray.rs src/ui/pages.rs
+msgid "Game mode"
+msgstr "โหมดเกม"
+
+#: src/tray.rs src/ui/pages.rs
+msgid "Desktop mode"
+msgstr "โหมดเดสก์ท็อป"
+
+#: src/tray.rs src/ui/pages.rs src/xaml/HotkeysPage.xaml
+msgid "Return to desktop"
+msgstr "กลับสู่เดสก์ท็อป"
+
+#: src/tray.rs
+msgid "Start game mode"
+msgstr "เริ่มโหมดเกม"
+
+#: src/tray.rs
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+#: src/tray.rs
+msgid "Exit and return to desktop"
+msgstr "ออกและกลับสู่เดสก์ท็อป"
+
+#: src/tray.rs
+msgid "Exit"
+msgstr "ออก"
+
+#: src/ui/display_rows.rs
+msgid "Not connected"
+msgstr "ไม่ได้เชื่อมต่อ"
+
+#: src/ui/display_rows.rs
+msgid "Active"
+msgstr "ใช้งานอยู่"
+
+#: src/ui/display_rows.rs
+msgid "Main display in game mode"
+msgstr "จอหลักในโหมดเกม"
+
+#: src/ui/display_rows.rs
+msgid "Keep current"
+msgstr "ใช้ค่าปัจจุบัน"
+
+#: src/ui/display_rows.rs
+msgid "{rate} Hz"
+msgstr "{rate} Hz"
+
+#: src/ui/hotkeys.rs
+msgid "Press a shortcut or Esc to cancel"
+msgstr "กดปุ่มที่ต้องการ หรือกด Esc เพื่อยกเลิก"
+
+#: src/ui/hotkeys.rs
+msgctxt "hotkey"
+msgid "Add"
+msgstr "เพิ่ม"
+
+#: src/ui/hotkeys.rs
+msgid "Set shortcut"
+msgstr "ตั้งคีย์ลัด"
+
+#: src/ui/hotkeys.rs
+msgid "Another app uses {keys}. Choose a different shortcut."
+msgstr "แอปอื่นใช้ {keys} อยู่แล้ว โปรดเลือกชุดปุ่มอื่น"
+
+#: src/ui/pages.rs
+msgid "Allow commands without encryption?"
+msgstr "อนุญาตคำสั่งโดยไม่เข้ารหัสลับหรือไม่"
+
+#: src/ui/pages.rs
+msgid "Someone on your network could read the broker password and turn game mode on or off on this PC."
+msgstr "คนอื่นในเครือข่ายของคุณอาจอ่านรหัสผ่านของโบรกเกอร์ และเริ่มหรือสิ้นสุดโหมดเกมบนพีซีเครื่องนี้ได้"
+
+#: src/ui/pages.rs
+msgid "Allow"
+msgstr "อนุญาต"
+
+#: src/ui/pages.rs src/xaml/ActionsPage.xaml
+msgid "If BigPictureTV closes Discord, it reopens it when you return to the desktop."
+msgstr "ขอให้ Discord ปิดตามปกติ หากแอปนี้เป็นผู้ปิด จะเปิดให้อีกครั้งเมื่อกลับสู่เดสก์ท็อป"
+
+#: src/ui/pages.rs
+msgid "Discord is not installed"
+msgstr "ไม่ได้ติดตั้ง Discord"
+
+#: src/ui/pages.rs
+msgid "Use Windows language"
+msgstr "ตาม Windows"
+
+#: src/ui/pages.rs
+msgid "Your game settings are active."
+msgstr "ปรับจอแสดงผล เสียง และการดำเนินการสำหรับเล่นเกมแล้ว"
+
+#: src/ui/pages.rs
+msgid "Game mode starts when you open the selected window."
+msgstr "กำลังรอให้หน้าต่างเกมเปิด"
+
+#. {window} is the name of a program, for example "Playnite".
+#: src/ui/pages.rs
+msgid "Game mode starts when you open {window}."
+msgstr "กำลังรอให้ {window} เปิด"
+
+#: src/ui/pages.rs
+msgid "Try game mode"
+msgstr "ลองใช้โหมดเกม"
+
+#. {items} is a list such as "audio output and Night Light".
+#: src/ui/pages.rs
+msgid "The previous session ended unexpectedly. Restoring: {items}."
+msgstr "เซสชันล่าสุดถูกขัดจังหวะ กำลังคืนค่าส่วนที่เหลือ: {items}"
+
+#: src/ui/pages.rs
+msgctxt "MQTT"
+msgid "Turned off"
+msgstr "ปิดอยู่"
+
+#: src/ui/pages.rs
+msgid "Enter the MQTT broker address to connect."
+msgstr "ป้อนที่อยู่ของโบรกเกอร์เพื่อเชื่อมต่อ"
+
+#: src/ui/pages.rs
+msgid "Connecting…"
+msgstr "กำลังเชื่อมต่อ…"
+
+#: src/ui/pages.rs
+msgid "Connected"
+msgstr "เชื่อมต่อแล้ว"
+
+#: src/ui/pages.rs
+msgid "Connection failed: {reason}"
+msgstr "ไม่ได้เชื่อมต่อ: {reason}"
+
+#: src/ui/pages.rs
+msgid "Windows could not encrypt the password. You’ll need to enter it again the next time you start BigPictureTV."
+msgstr "Windows เข้ารหัสลับรหัสผ่านไม่ได้ จึงไม่ได้บันทึกไว้ รหัสผ่านจะใช้ได้จนกว่าจะปิดแอป"
+
+#: src/ui/pages.rs
+msgid "BigPictureTV checks for updates daily."
+msgstr "BigPictureTV ตรวจหาการอัปเดตทุกวัน"
+
+#: src/ui/pages.rs
+msgid "Checking for updates…"
+msgstr "กำลังตรวจหาการอัปเดต…"
+
+#: src/ui/pages.rs
+msgid "You have the latest version."
+msgstr "เป็นเวอร์ชันล่าสุดแล้ว"
+
+#: src/ui/pages.rs
+msgid "Version {version} is available"
+msgstr "เวอร์ชัน {version} พร้อมให้ติดตั้งแล้ว"
+
+#: src/ui/pages.rs
+msgid "Downloading version {version}…"
+msgstr "กำลังดาวน์โหลดเวอร์ชัน {version}…"
+
+#: src/ui/pages.rs
+msgid "Could not check for updates"
+msgstr "ไม่สามารถตรวจหาการอัปเดตได้"
+
+#: src/ui/pages.rs
+msgid "Could not verify the signature of update {new}. Your current version is still installed."
+msgstr "ไม่ได้ติดตั้งการอัปเดต {new} เนื่องจากตรวจสอบลายเซ็นไม่ได้ และยังคงใช้เวอร์ชันปัจจุบัน"
+
+#: src/ui/pages.rs
+msgid "Install update"
+msgstr "ติดตั้งการอัปเดต"
+
+#: src/ui/pages.rs
+msgid "Try again"
+msgstr "ลองอีกครั้ง"
+
+#: src/ui/pages.rs
+msgid "Check for updates"
+msgstr "ตรวจหาการอัปเดต"
+
+#: src/ui/pages.rs
+msgid "Reset all settings?"
+msgstr "ต้องการรีเซ็ตการตั้งค่าทั้งหมดหรือไม่"
+
+#: src/ui/pages.rs
+msgid "This will replace your settings in every section with the defaults. You can’t undo this change."
+msgstr "ทุกส่วนจะกลับไปเป็นเหมือนตอนที่เปิดแอปครั้งแรก"
+
+#: src/ui/pages.rs src/xaml/AboutPage.xaml
+msgid "Reset"
+msgstr "รีเซ็ต"
+
+#: src/ui/pages.rs
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#: src/ui/pages.rs
+msgid "Disconnected device"
+msgstr "อุปกรณ์ที่ไม่ได้เชื่อมต่อในขณะนี้"
+
+#: src/ui/pages.rs
+msgid "Automatic (TV via HDMI)"
+msgstr "อัตโนมัติ (เสียง HDMI ของทีวี)"
+
+#: src/ui/pages.rs
+msgid "Previous audio devices"
+msgstr "อุปกรณ์ที่ใช้ก่อนเข้าโหมดเกม"
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "Night Light"
+msgstr "แสงกลางคืน"
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "power plan"
+msgstr "แผนการใช้พลังงาน"
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "displays"
+msgstr "จอแสดงผล"
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "audio output"
+msgstr "เอาต์พุตเสียง"
+
+#. Joins the last part of a list, such as "displays, HDR" and "audio output".
+#: src/xaml/mod.rs
+msgid "{items} and {next}"
+msgstr "{items} และ {next}"
+
+#. Joins the parts of a list before the last one, such as "displays" and "HDR".
+#: src/xaml/mod.rs
+msgid "{items}, {next}"
+msgstr "{items}, {next}"
+
+#: src/xaml/mod.rs
+msgid "Version {version}"
+msgstr "เวอร์ชัน {version}"
+
+#: src/xaml/MainWindow.xaml src/xaml/GeneralPage.xaml
+msgctxt "page"
+msgid "General"
+msgstr "ทั่วไป"
+
+#: src/xaml/MainWindow.xaml src/xaml/AudioPage.xaml
+msgctxt "page"
+msgid "Audio"
+msgstr "เสียง"
+
+#: src/xaml/MainWindow.xaml src/xaml/DisplayPage.xaml
+msgctxt "page"
+msgid "Display"
+msgstr "จอแสดงผล"
+
+#: src/xaml/MainWindow.xaml src/xaml/ActionsPage.xaml
+msgctxt "page"
+msgid "Actions"
+msgstr "การดำเนินการ"
+
+#: src/xaml/MainWindow.xaml src/xaml/HotkeysPage.xaml
+msgctxt "page"
+msgid "Hotkeys"
+msgstr "คีย์ลัด"
+
+#: src/xaml/MainWindow.xaml src/xaml/AboutPage.xaml
+msgctxt "page"
+msgid "About"
+msgstr "เกี่ยวกับ"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Waiting for a display"
+msgstr "กำลังรอจอแสดงผล"
+
+#: src/xaml/GeneralPage.xaml
+msgid "A selected display is unavailable. BigPictureTV will switch automatically when it’s ready."
+msgstr "จอแสดงผลที่เลือกไว้สำหรับโหมดเกมยังไม่แสดงภาพ การสลับจะดำเนินต่อทันทีที่มีภาพ"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Could not switch displays"
+msgstr "ไม่ได้สลับจอแสดงผล"
+
+#: src/xaml/GeneralPage.xaml
+msgid "BigPictureTV couldn’t save the current display layout. The displays stayed as they were. Audio and other actions were unaffected."
+msgstr "BigPictureTV บันทึกเค้าโครงจอแสดงผลปัจจุบันไม่ได้ จึงปล่อยจอแสดงผลไว้ตามเดิม ส่วนเสียงและการดำเนินการยังคงปรับให้ตามปกติ"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Display mode unchanged"
+msgstr "ไม่ได้เปลี่ยนโหมดของจอแสดงผล"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Windows couldn’t apply the selected resolution or refresh rate. Try different values in Display."
+msgstr "Windows ไม่ยอมรับความละเอียดหรืออัตราการรีเฟรชที่เลือกไว้ในหน้าจอแสดงผล จอจะใช้โหมดปัจจุบันต่อไป"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Restoring desktop settings…"
+msgstr "กำลังกลับสู่เดสก์ท็อปให้เสร็จสมบูรณ์"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Opening this window starts game mode."
+msgstr "โหมดเกมจะเริ่มเมื่อหน้าต่างนี้เปิด"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Game window"
+msgstr "หน้าต่างเกม"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Part of the window title"
+msgstr "บางส่วนของชื่อหน้าต่าง"
+
+#: src/xaml/GeneralPage.xaml
+msgctxt "game window"
+msgid "Custom"
+msgstr "อื่นๆ"
+
+#: src/xaml/GeneralPage.xaml
+msgid "BigPictureTV clicks the Big Picture window only when it’s in the foreground."
+msgstr "คลิกเฉพาะหน้าต่าง Big Picture และเฉพาะเมื่อหน้าต่างอยู่ด้านหน้าเท่านั้น"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Skip the Big Picture intro"
+msgstr "ข้ามวิดีโออินโทรของ Big Picture"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Game mode won’t start automatically during a Sunshine stream."
+msgstr "ไม่สลับโหมดเมื่อมีการสตรีมผ่าน Sunshine อยู่"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Stay on desktop while streaming"
+msgstr "คงอยู่ที่เดสก์ท็อปขณะสตรีม"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Start in the system tray without opening the settings window."
+msgstr "ทำงานเงียบๆ ในถาดระบบ"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Start with Windows"
+msgstr "เริ่มพร้อมกับ Windows"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Language"
+msgstr "ภาษา"
+
+#: src/xaml/AudioPage.xaml
+msgid "Change the default audio device when you switch modes."
+msgstr "เปลี่ยนอุปกรณ์เล่นเสียงเริ่มต้นเมื่อเปลี่ยนโหมด"
+
+#: src/xaml/AudioPage.xaml
+msgid "Switch audio output"
+msgstr "สลับเอาต์พุตเสียง"
+
+#: src/xaml/AudioPage.xaml
+msgid "Automatic sends audio to the TV selected under Display."
+msgstr "“อัตโนมัติ” จะใช้เอาต์พุตเสียงของทีวีที่เลือกไว้ในหน้า “จอแสดงผล”"
+
+#: src/xaml/AudioPage.xaml
+msgid "In game mode"
+msgstr "ในโหมดเกม"
+
+#. "Sound" and "calls" are the two default playback devices Windows knows.
+#: src/xaml/AudioPage.xaml
+msgid "Choose Previous audio devices to restore separate outputs for sound and calls."
+msgstr "เสียงและการโทรจะกลับไปใช้อุปกรณ์เดิมของแต่ละอย่าง"
+
+#. "Sound" and "calls" are the two default playback devices Windows knows.
+#: src/xaml/AudioPage.xaml
+msgid "On desktop"
+msgstr "บนเดสก์ท็อป"
+
+#: src/xaml/DisplayPage.xaml
+msgid "Switch between your game and desktop display layouts."
+msgstr "เปลี่ยนจอแสดงผลที่ใช้งานเมื่อเปลี่ยนโหมด"
+
+#: src/xaml/DisplayPage.xaml
+msgid "Switch displays"
+msgstr "สลับจอแสดงผล"
+
+#: src/xaml/DisplayPage.xaml
+msgid "Keep the Windows resolution and refresh rate or choose different values for each display."
+msgstr "ความละเอียดและอัตราการรีเฟรชจะเป็นไปตามที่ตั้งไว้ใน Windows เว้นแต่จะเปลี่ยนที่นี่"
+
+#: src/xaml/DisplayPage.xaml
+msgid "Displays in game mode"
+msgstr "จอแสดงผลในโหมดเกม"
+
+#: src/xaml/DisplayPage.xaml
+msgid "No displays found"
+msgstr "ไม่พบจอแสดงผล"
+
+#: src/xaml/ActionsPage.xaml
+msgid "HDR applies to active game displays. Each display returns to its previous HDR setting afterward."
+msgstr "เฉพาะจอแสดงผลที่ใช้ในโหมดเกม แต่ละจอจะกลับไปใช้การตั้งค่าเดิมของตัวเอง"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Turn on HDR"
+msgstr "เปิด HDR"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Turn off Night Light"
+msgstr "ปิดแสงกลางคืน"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Use the High performance power plan"
+msgstr "ใช้แผนการใช้พลังงาน “ประสิทธิภาพสูง”"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Music and videos stay paused when you return to the desktop."
+msgstr "เพลงและวิดีโอจะยังคงหยุดชั่วคราวเมื่อกลับไปที่เดสก์ท็อป"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Pause music and videos"
+msgstr "หยุดสื่อชั่วคราว"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Close Discord"
+msgstr "ปิด Discord"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "Global shortcut"
+msgstr "คีย์ลัดของคุณ"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "Works even if the TV screen is blank. Pressing it again won’t restart game mode."
+msgstr "ใช้ได้ทุกที่ แม้ทีวีจะไม่มีภาพ กดซ้ำจะไม่มีผลใดๆ"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "Shortcuts for other apps"
+msgstr "ส่งไปยังแอปอื่น"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "No shortcuts added"
+msgstr "ยังไม่มีคีย์ลัด"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "When game mode starts"
+msgstr "เมื่อเริ่มโหมดเกม"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "When returning to desktop"
+msgstr "เมื่อกลับสู่เดสก์ท็อป"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "BigPictureTV can’t undo actions triggered by shortcuts in other apps."
+msgstr "คีย์ลัดเหล่านี้จะส่งไปตามที่ตั้งไว้ BigPictureTV ไม่สามารถเลิกทำสิ่งที่คีย์ลัดทำในแอปอื่นได้"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Home Assistant shows whether game mode is on. The sensor is unavailable when BigPictureTV is closed."
+msgstr "แจ้งว่าอยู่ในโหมดเกมหรือโหมดเดสก์ท็อป และแสดงพีซีเป็นไม่พร้อมใช้งานเมื่อแอปไม่ได้ทำงาน"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Publish game mode status over MQTT"
+msgstr "เผยแพร่สถานะผ่าน MQTT"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Enter the connection details for your MQTT broker."
+msgstr "ตำแหน่งที่โบรกเกอร์ MQTT ทำงานอยู่"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "MQTT broker"
+msgstr "โบรกเกอร์"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Address and port"
+msgstr "ที่อยู่และพอร์ต"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "For example 192.168.1.10"
+msgstr "ตัวอย่างเช่น 192.168.1.10"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Without encryption, others on your network could read your username and password."
+msgstr "หากไม่เปิด ชื่อผู้ใช้และรหัสผ่านจะส่งผ่านเครือข่ายของคุณโดยไม่มีการป้องกัน"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Encrypt the connection (TLS)"
+msgstr "เข้ารหัสลับการเชื่อมต่อ (TLS)"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "How to configure TLS on the MQTT broker"
+msgstr "วิธีตั้งค่าการเข้ารหัสลับบนโบรกเกอร์"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Leave both fields blank if your broker allows anonymous access."
+msgstr "เว้นว่างไว้หากโบรกเกอร์ไม่ต้องลงชื่อเข้าใช้"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Sign-in"
+msgstr "การลงชื่อเข้าใช้"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Username"
+msgstr "ชื่อผู้ใช้"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Password"
+msgstr "รหัสผ่าน"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Test connection"
+msgstr "ทดสอบการเชื่อมต่อ"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Advanced"
+msgstr "ขั้นสูง"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Configure the sensor name, MQTT topics and remote control."
+msgstr "ชื่อเอนทิตี หัวข้อ และคำสั่งระยะไกล โดยทั่วไปใช้ค่าเริ่มต้นได้เลย"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "This name appears in Home Assistant."
+msgstr "ชื่อของเซนเซอร์ใน Home Assistant"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Sensor name"
+msgstr "ชื่อเอนทิตี"
+
+#. "<base>" stands for the "Base topic" field. Translate the word in the brackets, keep "/state".
+#: src/xaml/HomeAssistantPage.xaml
+msgid "BigPictureTV publishes the current mode to <base>/state."
+msgstr "สถานะจะเผยแพร่ไปที่ <หัวข้อหลัก>/state"
+
+#. "<base>" stands for the "Base topic" field. Translate the word in the brackets, keep "/state".
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Base topic"
+msgstr "หัวข้อหลัก"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Use the same MQTT discovery prefix as in Home Assistant."
+msgstr "ต้องตรงกับคำนำหน้าการค้นหาอุปกรณ์ MQTT (discovery prefix) ใน Home Assistant"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Discovery prefix"
+msgstr "คำนำหน้าการค้นหาอุปกรณ์"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Turn game mode on or off remotely."
+msgstr "เริ่มโหมดเกมหรือกลับสู่เดสก์ท็อปจากระยะไกล"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Allow commands from Home Assistant"
+msgstr "อนุญาตคำสั่งจาก Home Assistant"
+
+#: src/xaml/AboutPage.xaml
+msgid "Updates"
+msgstr "การอัปเดต"
+
+#: src/xaml/AboutPage.xaml
+msgid "Review the app and Windows versions and your settings before posting publicly on GitHub. The MQTT broker address and credentials are omitted."
+msgstr "ตรวจสอบเวอร์ชันของแอปและ Windows รวมถึงการตั้งค่าก่อนเผยแพร่บน GitHub แบบฟอร์มจะไม่รวมที่อยู่และข้อมูลเข้าสู่ระบบของโบรกเกอร์ MQTT"
+
+#: src/xaml/AboutPage.xaml
+msgid "Report a problem"
+msgstr "รายงานปัญหา"
+
+#: src/xaml/AboutPage.xaml
+msgid "Open form"
+msgstr "เปิดแบบฟอร์ม"
+
+#: src/xaml/AboutPage.xaml
+msgid "Restore the default settings for all sections."
+msgstr "คืนค่าเริ่มต้นของการตั้งค่าในทุกส่วน"
+
+#: src/xaml/AboutPage.xaml
+msgid "Reset all settings"
+msgstr "รีเซ็ตการตั้งค่าทั้งหมด"
+
+#: src/xaml/DisplayRow.xaml
+msgid "Resolution"
+msgstr "ความละเอียด"
+
+#: src/xaml/DisplayRow.xaml
+msgid "Refresh rate"
+msgstr "อัตราการรีเฟรช"
+
+#: src/xaml/DisplayRow.xaml
+msgid "Turned off in game mode"
+msgstr "ปิดในโหมดเกม"
+
+#: src/xaml/HotkeyRow.xaml src/xaml/ShortcutKeys.xaml
+msgctxt "hotkey"
+msgid "Remove"
+msgstr "เอาออก"

@@ -1,0 +1,14 @@
+<Border
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    MinWidth="28"
+    Padding="8,4"
+    Background="{ThemeResource ControlFillColorDefaultBrush}"
+    BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+    BorderThickness="1"
+    CornerRadius="4">
+    <TextBlock
+        HorizontalAlignment="Center"
+        Style="{StaticResource CaptionTextBlockStyle}"
+        Text="{TemplateBinding Name}" />
+</Border>

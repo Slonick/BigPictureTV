@@ -1,0 +1,61 @@
+<ScrollViewer
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:BigPictureTV"
+    x:Name="PageAbout"
+    VerticalScrollBarVisibility="Auto"
+    Visibility="Collapsed">
+    <Grid Padding="36,20,36,36">
+        <StackPanel MaxWidth="1000" Spacing="4">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="tr(page):About" />
+            <Border Margin="0,0,0,16" Style="{StaticResource CardStyle}">
+                <Grid Padding="16" ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ImageIcon x:Name="AppIcon" Width="64" Height="64" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="BigPictureTV" />
+                        <TextBlock x:Name="AppVersion" Style="{StaticResource DescriptionStyle}" />
+                    </StackPanel>
+                    <HyperlinkButton
+                        Grid.Column="2"
+                        AutomationProperties.Name="GitHub"
+                        NavigateUri="https://github.com/Slonick/BigPictureTV">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="GitHub" />
+                            <FontIcon FontSize="12" Glyph="&#xE8A7;" />
+                        </StackPanel>
+                    </HyperlinkButton>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard
+                    x:Name="Update"
+                    Description=""
+                    Glyph="&#xE895;"
+                    Header="tr:Updates">
+                    <Button x:Name="UpdateButton" />
+                </local:SettingsCard>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard
+                    Description="tr:Review the app and Windows versions and your settings before posting publicly on GitHub. The MQTT broker address and credentials are omitted."
+                    Glyph="&#xE939;"
+                    Header="tr:Report a problem">
+                    <Button x:Name="ReportButton" Content="tr:Open form" />
+                </local:SettingsCard>
+            </Border>
+            <Border Margin="0,16,0,0" Style="{StaticResource CardStyle}">
+                <local:SettingsCard
+                    Description="tr:Restore the default settings for all sections."
+                    Glyph="&#xE777;"
+                    Header="tr:Reset all settings">
+                    <Button x:Name="ResetButton" Content="tr:Reset" />
+                </local:SettingsCard>
+            </Border>
+        </StackPanel>
+    </Grid>
+</ScrollViewer>

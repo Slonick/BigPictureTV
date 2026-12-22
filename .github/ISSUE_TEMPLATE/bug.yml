@@ -1,0 +1,44 @@
+name: Something does not work
+description: Tell what went wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Report a problem** on the About page of the app opens this form with the versions and settings filled in.
+
+        Is Steam's window huge after Big Picture? That is a [known issue](https://github.com/Slonick/BigPictureTV#known-issues) of Steam itself. Please do not report it here.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: BigPictureTV version
+      description: Shown on the About page.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Press Win + R and run winver.
+      placeholder: Windows 11 24H2 (build 26100.1)
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Settings
+      description: The app leaves out the address, sign-in and topics of your MQTT broker. Please do the same when you fill this in by hand.
+      render: ini
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Drag log.txt here. It is next to BigPictureTV.exe. Have a look at it first, because everyone can read this page.

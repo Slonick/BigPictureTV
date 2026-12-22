@@ -1,0 +1,54 @@
+<ScrollViewer
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:BigPictureTV"
+    x:Name="PageHotkeys"
+    VerticalScrollBarVisibility="Auto"
+    Visibility="Collapsed">
+    <Grid Padding="36,20,36,36">
+        <StackPanel MaxWidth="1000" Spacing="4">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="tr(page):Hotkeys" />
+            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="tr:Global shortcut" />
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard
+                    Description="tr:Works even if the TV screen is blank. Pressing it again won’t restart game mode."
+                    Glyph="&#xE7F8;"
+                    Header="tr:Return to desktop">
+                    <StackPanel x:Name="Shortcut" />
+                    <Button x:Name="SetShortcut" />
+                </local:SettingsCard>
+            </Border>
+            <InfoBar x:Name="ShortcutError" IsClosable="False" Severity="Error" />
+
+            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="tr:Shortcuts for other apps" />
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <local:SettingsCard
+                        x:Name="GameHotkeys"
+                        Description="tr:No shortcuts added"
+                        Glyph="&#xE7FC;"
+                        Header="tr:When game mode starts">
+                        <Button x:Name="AddGameHotkey" />
+                    </local:SettingsCard>
+                    <StackPanel x:Name="GameHotkeysRows" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <local:SettingsCard
+                        x:Name="DesktopHotkeys"
+                        Description="tr:No shortcuts added"
+                        Glyph="&#xE7F4;"
+                        Header="tr:When returning to desktop">
+                        <Button x:Name="AddDesktopHotkey" />
+                    </local:SettingsCard>
+                    <StackPanel x:Name="DesktopHotkeysRows" />
+                </StackPanel>
+            </Border>
+            <TextBlock
+                Margin="0,8,0,0"
+                Style="{StaticResource DescriptionStyle}"
+                Text="tr:BigPictureTV can’t undo actions triggered by shortcuts in other apps." />
+        </StackPanel>
+    </Grid>
+</ScrollViewer>

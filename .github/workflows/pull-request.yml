@@ -1,0 +1,127 @@
+name: Pull request
+
+on: pull_request
+
+permissions:
+  contents: read
+
+# A newer push replaces the checks of an older one.
+concurrency:
+  group: pull-request-${{ github.ref }}
+  cancel-in-progress: true
+
+# The names of the jobs are required checks in the rules for main.
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
+        with:
+          tool: cargo-llvm-cov@0.9.4
+
+      # Clippy understands the Windows code without a Windows machine.
+      - name: Lint
+        run: |
+          rustup target add x86_64-pc-windows-msvc
+          cargo clippy --target x86_64-pc-windows-msvc --all-targets --locked -- -D warnings
+
+      - name: Tests and coverage
+        run: cargo llvm-cov --locked --fail-under-lines 95
+
+  mutants:
+    name: Mutation tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The merge commit and its parents, to see what the pull request changes.
+          fetch-depth: 2
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
+        with:
+          tool: cargo-mutants@27.1.0
+
+      - name: Mutation tests of the changed lines
+        run: |
+          git diff HEAD^1 HEAD > "$RUNNER_TEMP/changes.diff"
+          status=0
+          cargo mutants --in-diff "$RUNNER_TEMP/changes.diff" --jobs 4 -- --locked || status=$?
+          # 2 and 3 mean missed mutants and timeouts. A timeout is a caught
+          # mutant, but it hides the code for missed ones, so check the list.
+          case $status in 0|2|3) ;; *) exit $status ;; esac
+          if [ -s mutants.out/missed.txt ]; then
+            echo "Tests missed these mutants:"
+            cat mutants.out/missed.txt
+            exit 1
+          fi
+
+  windows:
+    name: Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Test
+        run: cargo test --locked
+
+      - name: Build
+        run: cargo build --release --locked
+
+      # Starts the real program far enough to open its settings window, so a
+      # change that breaks start-up is caught here and not by users.
+      - name: Install the Windows App Runtime
+        shell: pwsh
+        run: |
+          Invoke-WebRequest "https://aka.ms/windowsappsdk/2.7/2.7.2/windowsappruntimeinstall-x64.exe" -OutFile "$env:RUNNER_TEMP\runtime.exe"
+          $install = Start-Process "$env:RUNNER_TEMP\runtime.exe" -ArgumentList "--quiet" -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "The runtime installer failed with code $($install.ExitCode)" }
+
+      - name: Open the settings window
+        shell: pwsh
+        run: |
+          $app = Start-Process "target\release\BigPictureTV.exe" -ArgumentList "--smoke-test" -PassThru
+          $finished = $app.WaitForExit(60000)
+          if (-not $finished) { $app.Kill() }
+          Get-Content "target\release\log.txt" -ErrorAction SilentlyContinue
+          if (-not $finished) { throw "The program did not finish in a minute" }
+          if ($app.ExitCode -ne 0) { throw "The program ended with code $($app.ExitCode)" }
+
+      # Runs like it does for a user, then is asked to exit.
+      - name: Run and exit
+        shell: pwsh
+        run: |
+          Add-Type -Namespace Win32 -Name Window -MemberDefinition '
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowW(string type, string title);
+            [DllImport("user32.dll")] public static extern bool PostMessageW(IntPtr window, uint message, IntPtr a, IntPtr b);
+            [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr window);'
+          function Test-Settings { [Win32.Window]::IsWindowVisible([Win32.Window]::FindWindowW("WinUIDesktopWin32WindowClass", "BigPictureTV")) }
+          Remove-Item "target\release\log.txt" -ErrorAction SilentlyContinue
+          $since = Get-Date
+          foreach ($start in @{}, @{ ArgumentList = "--tray" }) {
+            $app = Start-Process "target\release\BigPictureTV.exe" @start -PassThru
+            if ($app.WaitForExit(12000)) { Get-Content "target\release\log.txt"; throw "The program ended by itself with code $($app.ExitCode)" }
+            if ((Test-Settings) -ne ($start.Count -eq 0)) { throw "The settings window is wrong when started with '$($start.ArgumentList)'" }
+            if ($start.Count) {
+              Start-Process "target\release\BigPictureTV.exe" -Wait
+              Start-Sleep 5
+              if (-not (Test-Settings)) { throw "Starting the program again did not open the settings" }
+            }
+            # WM_EXIT in src/tray.rs
+            $window = [Win32.Window]::FindWindowW("BigPictureTV.Messages", [NullString]::Value)
+            [void][Win32.Window]::PostMessageW($window, 0x8006, 0, 0)
+            if (-not $app.WaitForExit(20000)) { $app.Kill(); Get-Content "target\release\log.txt"; throw "The program did not exit" }
+            if ($app.ExitCode -ne 0) { Get-Content "target\release\log.txt"; throw "The program ended with code $($app.ExitCode)" }
+          }
+          Get-Content "target\release\log.txt"
+          Start-Sleep 5
+          $crashes = Get-WinEvent -FilterHashtable @{ LogName = "Application"; ProviderName = "Application Error", "Windows Error Reporting"; StartTime = $since } -ErrorAction SilentlyContinue |
+            Where-Object Message -Match "BigPictureTV"
+          if ($crashes) { $crashes | Format-List TimeCreated, Message; throw "Windows recorded a crash" }
+
+      # For trying the change on a real computer.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BigPictureTV
+          path: target/release/BigPictureTV.exe
+          if-no-files-found: error

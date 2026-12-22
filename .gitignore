@@ -1,0 +1,4 @@
+/target/
+/tools/bindgen/target/
+/tools/bindgen/metadata/
+/mutants.out*/

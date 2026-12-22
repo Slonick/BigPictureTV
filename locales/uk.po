@@ -1,0 +1,675 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BigPictureTV\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/app.rs
+msgid "BigPictureTV {version} is available"
+msgstr "Доступна версія BigPictureTV {version}"
+
+#: src/app.rs
+msgid "Open About to install the update."
+msgstr "Щоб установити оновлення, відкрийте розділ «Про програму»."
+
+#: src/app.rs src/ui/pages.rs
+msgid "Could not install the update"
+msgstr "Не вдалося встановити оновлення"
+
+#: src/app.rs
+msgid "BigPictureTV could not start."
+msgstr "Не вдалося запустити BigPictureTV."
+
+#: src/app.rs
+msgid "Open the download page now?"
+msgstr "Відкрити сторінку завантаження?"
+
+#: src/app.rs
+msgid "BigPictureTV needs Windows 11."
+msgstr "Для BigPictureTV потрібна Windows 11."
+
+#: src/app.rs
+msgid "BigPictureTV requires the Windows App Runtime, a free component from Microsoft."
+msgstr "Для роботи BigPictureTV потрібен безкоштовний компонент Windows App Runtime від Microsoft."
+
+#: src/mqtt.rs
+msgid "Invalid server name or address: {host}"
+msgstr "Неправильне ім’я або адреса сервера: {host}"
+
+#: src/mqtt.rs
+msgid "Server {host} not found"
+msgstr "Сервер {host} не знайдено"
+
+#. {reason} is a message from Windows, for example "Access is denied."
+#: src/mqtt.rs
+msgid "Could not connect to {address}: {reason}"
+msgstr "Не вдалося підключитися до {address}: {reason}"
+
+#: src/mqtt.rs
+msgid "{address} does not accept encrypted connections. Check the TLS port on your broker."
+msgstr "Сервер {address} не приймає зашифрованих з’єднань. Перевірте порт TLS у налаштуваннях брокера."
+
+#. {reason} is a technical name such as "Untrusted" or "Expired".
+#: src/mqtt.rs
+msgid "Windows does not trust the broker certificate ({reason})"
+msgstr "Windows не довіряє сертифікату брокера ({reason})"
+
+#: src/mqtt.rs
+msgid "No response from the broker"
+msgstr "Брокер не відповідає"
+
+#: src/mqtt.rs
+msgid "The server is not an MQTT broker"
+msgstr "Цей сервер не є брокером MQTT"
+
+#: src/mqtt.rs
+msgid "The broker does not support this MQTT version"
+msgstr "Брокер не підтримує цю версію MQTT"
+
+#: src/mqtt.rs
+msgid "The broker rejected the client ID"
+msgstr "Брокер відхилив ідентифікатор клієнта"
+
+#: src/mqtt.rs
+msgid "The broker is unavailable"
+msgstr "Брокер недоступний"
+
+#: src/mqtt.rs
+msgid "Wrong user name or password"
+msgstr "Неправильне ім’я користувача або пароль"
+
+#: src/mqtt.rs
+msgid "This account cannot connect to the broker"
+msgstr "Цей обліковий запис не має дозволу на підключення до брокера"
+
+#: src/mqtt.rs
+msgid "The broker refused the connection (code {code})"
+msgstr "Брокер відмовив у з’єднанні (код {code})"
+
+#: src/mqtt.rs
+msgid "Connection lost. Reconnecting…"
+msgstr "З’єднання втрачено. Відновлюємо зв’язок…"
+
+#: src/tray.rs src/ui/pages.rs
+msgid "Game mode"
+msgstr "Ігровий режим"
+
+#: src/tray.rs src/ui/pages.rs
+msgid "Desktop mode"
+msgstr "Режим робочого столу"
+
+#: src/tray.rs src/ui/pages.rs src/xaml/HotkeysPage.xaml
+msgid "Return to desktop"
+msgstr "Повернутися на робочий стіл"
+
+#: src/tray.rs
+msgid "Start game mode"
+msgstr "Увімкнути ігровий режим"
+
+#: src/tray.rs
+msgid "Settings"
+msgstr "Налаштування"
+
+#: src/tray.rs
+msgid "Exit and return to desktop"
+msgstr "Вийти й повернутися на робочий стіл"
+
+#: src/tray.rs
+msgid "Exit"
+msgstr "Вийти"
+
+#: src/ui/display_rows.rs
+msgid "Not connected"
+msgstr "Не підключено"
+
+#: src/ui/display_rows.rs
+msgid "Active"
+msgstr "Активний"
+
+#: src/ui/display_rows.rs
+msgid "Main display in game mode"
+msgstr "Основний дисплей в ігровому режимі"
+
+#: src/ui/display_rows.rs
+msgid "Keep current"
+msgstr "Не змінювати"
+
+#: src/ui/display_rows.rs
+msgid "{rate} Hz"
+msgstr "{rate} Гц"
+
+#: src/ui/hotkeys.rs
+msgid "Press a shortcut or Esc to cancel"
+msgstr "Натисніть клавіші або Esc, щоб скасувати"
+
+#: src/ui/hotkeys.rs
+msgctxt "hotkey"
+msgid "Add"
+msgstr "Додати"
+
+#: src/ui/hotkeys.rs
+msgid "Set shortcut"
+msgstr "Призначити"
+
+#: src/ui/hotkeys.rs
+msgid "Another app uses {keys}. Choose a different shortcut."
+msgstr "Комбінацію {keys} уже використовує інша програма. Виберіть іншу."
+
+#: src/ui/pages.rs
+msgid "Allow commands without encryption?"
+msgstr "Дозволити команди без шифрування?"
+
+#: src/ui/pages.rs
+msgid "Someone on your network could read the broker password and turn game mode on or off on this PC."
+msgstr "Інші користувачі мережі можуть перехопити пароль брокера й керувати ігровим режимом на цьому комп’ютері."
+
+#: src/ui/pages.rs
+msgid "Allow"
+msgstr "Дозволити"
+
+#: src/ui/pages.rs src/xaml/ActionsPage.xaml
+msgid "If BigPictureTV closes Discord, it reopens it when you return to the desktop."
+msgstr "Якщо BigPictureTV закриє Discord на початку гри, то знову відкриє його після гри."
+
+#: src/ui/pages.rs
+msgid "Discord is not installed"
+msgstr "Discord не встановлено"
+
+#: src/ui/pages.rs
+msgid "Use Windows language"
+msgstr "Мова Windows"
+
+#: src/ui/pages.rs
+msgid "Your game settings are active."
+msgstr "Діють налаштування для гри."
+
+#: src/ui/pages.rs
+msgid "Game mode starts when you open the selected window."
+msgstr "Ігровий режим увімкнеться, коли ви відкриєте вибране вікно."
+
+#. {window} is the name of a program, for example "Playnite".
+#: src/ui/pages.rs
+msgid "Game mode starts when you open {window}."
+msgstr "Ігровий режим увімкнеться, коли ви відкриєте «{window}»."
+
+#: src/ui/pages.rs
+msgid "Try game mode"
+msgstr "Спробувати ігровий режим"
+
+#. {items} is a list such as "audio output and Night Light".
+#: src/ui/pages.rs
+msgid "The previous session ended unexpectedly. Restoring: {items}."
+msgstr "Попередній сеанс перервано. Відновлюємо: {items}."
+
+#: src/ui/pages.rs
+msgctxt "MQTT"
+msgid "Turned off"
+msgstr "Вимкнено"
+
+#: src/ui/pages.rs
+msgid "Enter the MQTT broker address to connect."
+msgstr "Щоб підключитися, введіть адресу брокера MQTT."
+
+#: src/ui/pages.rs
+msgid "Connecting…"
+msgstr "Підключення…"
+
+#: src/ui/pages.rs
+msgid "Connected"
+msgstr "Підключено"
+
+#: src/ui/pages.rs
+msgid "Connection failed: {reason}"
+msgstr "Помилка підключення: {reason}"
+
+#: src/ui/pages.rs
+msgid "Windows could not encrypt the password. You’ll need to enter it again the next time you start BigPictureTV."
+msgstr "Не вдалося зашифрувати й зберегти пароль. Під час наступного запуску BigPictureTV введіть його ще раз."
+
+#: src/ui/pages.rs
+msgid "BigPictureTV checks for updates daily."
+msgstr "BigPictureTV щодня перевіряє наявність оновлень."
+
+#: src/ui/pages.rs
+msgid "Checking for updates…"
+msgstr "Перевірка оновлень…"
+
+#: src/ui/pages.rs
+msgid "You have the latest version."
+msgstr "Установлено останню версію."
+
+#: src/ui/pages.rs
+msgid "Version {version} is available"
+msgstr "Доступна версія {version}"
+
+#: src/ui/pages.rs
+msgid "Downloading version {version}…"
+msgstr "Завантаження версії {version}…"
+
+#: src/ui/pages.rs
+msgid "Could not check for updates"
+msgstr "Не вдалося перевірити оновлення"
+
+#: src/ui/pages.rs
+msgid "Could not verify the signature of update {new}. Your current version is still installed."
+msgstr "Не вдалося перевірити підпис оновлення {new}. Залишено поточну версію."
+
+#: src/ui/pages.rs
+msgid "Install update"
+msgstr "Встановити оновлення"
+
+#: src/ui/pages.rs
+msgid "Try again"
+msgstr "Спробувати ще раз"
+
+#: src/ui/pages.rs
+msgid "Check for updates"
+msgstr "Перевірити оновлення"
+
+#: src/ui/pages.rs
+msgid "Reset all settings?"
+msgstr "Скинути всі налаштування?"
+
+#: src/ui/pages.rs
+msgid "This will replace your settings in every section with the defaults. You can’t undo this change."
+msgstr "Усі розділи повернуться до початкових налаштувань. Скасувати цю дію неможливо."
+
+#: src/ui/pages.rs src/xaml/AboutPage.xaml
+msgid "Reset"
+msgstr "Скинути"
+
+#: src/ui/pages.rs
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: src/ui/pages.rs
+msgid "Disconnected device"
+msgstr "Пристрій не підключено"
+
+#: src/ui/pages.rs
+msgid "Automatic (TV via HDMI)"
+msgstr "Автоматично (телевізор через HDMI)"
+
+#: src/ui/pages.rs
+msgid "Previous audio devices"
+msgstr "Попередні пристрої відтворення"
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "Night Light"
+msgstr "нічне світло"
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "power plan"
+msgstr "план живлення"
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "displays"
+msgstr "дисплеї"
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "audio output"
+msgstr "пристрій відтворення"
+
+#. Joins the last part of a list, such as "displays, HDR" and "audio output".
+#: src/xaml/mod.rs
+msgid "{items} and {next}"
+msgstr "{items} і {next}"
+
+#. Joins the parts of a list before the last one, such as "displays" and "HDR".
+#: src/xaml/mod.rs
+msgid "{items}, {next}"
+msgstr "{items}, {next}"
+
+#: src/xaml/mod.rs
+msgid "Version {version}"
+msgstr "Версія {version}"
+
+#: src/xaml/MainWindow.xaml src/xaml/GeneralPage.xaml
+msgctxt "page"
+msgid "General"
+msgstr "Загальні"
+
+#: src/xaml/MainWindow.xaml src/xaml/AudioPage.xaml
+msgctxt "page"
+msgid "Audio"
+msgstr "Звук"
+
+#: src/xaml/MainWindow.xaml src/xaml/DisplayPage.xaml
+msgctxt "page"
+msgid "Display"
+msgstr "Дисплеї"
+
+#: src/xaml/MainWindow.xaml src/xaml/ActionsPage.xaml
+msgctxt "page"
+msgid "Actions"
+msgstr "Дії"
+
+#: src/xaml/MainWindow.xaml src/xaml/HotkeysPage.xaml
+msgctxt "page"
+msgid "Hotkeys"
+msgstr "Гарячі клавіші"
+
+#: src/xaml/MainWindow.xaml src/xaml/AboutPage.xaml
+msgctxt "page"
+msgid "About"
+msgstr "Про програму"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Waiting for a display"
+msgstr "Очікування на підключення дисплея"
+
+#: src/xaml/GeneralPage.xaml
+msgid "A selected display is unavailable. BigPictureTV will switch automatically when it’s ready."
+msgstr "Один із вибраних дисплеїв недоступний. BigPictureTV перемкне дисплеї, щойно він з’явиться."
+
+#: src/xaml/GeneralPage.xaml
+msgid "Could not switch displays"
+msgstr "Не вдалося перемкнути дисплеї"
+
+#: src/xaml/GeneralPage.xaml
+msgid "BigPictureTV couldn’t save the current display layout. The displays stayed as they were. Audio and other actions were unaffected."
+msgstr "Не вдалося зберегти розташування дисплеїв, тому воно залишилося без змін. Це не вплинуло на звук та інші дії."
+
+#: src/xaml/GeneralPage.xaml
+msgid "Display mode unchanged"
+msgstr "Режим дисплея не змінився"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Windows couldn’t apply the selected resolution or refresh rate. Try different values in Display."
+msgstr "Windows не змогла застосувати вибрану роздільну здатність або частоту оновлення. Спробуйте інші значення в розділі «Дисплеї»."
+
+#: src/xaml/GeneralPage.xaml
+msgid "Restoring desktop settings…"
+msgstr "Відновлення налаштувань робочого столу…"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Opening this window starts game mode."
+msgstr "Ігровий режим вмикається, коли ви відкриваєте це вікно."
+
+#: src/xaml/GeneralPage.xaml
+msgid "Game window"
+msgstr "Вікно гри"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Part of the window title"
+msgstr "Частина заголовка вікна"
+
+#: src/xaml/GeneralPage.xaml
+msgctxt "game window"
+msgid "Custom"
+msgstr "Інше"
+
+#: src/xaml/GeneralPage.xaml
+msgid "BigPictureTV clicks the Big Picture window only when it’s in the foreground."
+msgstr "BigPictureTV імітує клацання миші лише тоді, коли вікно Big Picture активне."
+
+#: src/xaml/GeneralPage.xaml
+msgid "Skip the Big Picture intro"
+msgstr "Пропускати заставку Big Picture"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Game mode won’t start automatically during a Sunshine stream."
+msgstr "Під час трансляції через Sunshine ігровий режим не вмикається автоматично."
+
+#: src/xaml/GeneralPage.xaml
+msgid "Stay on desktop while streaming"
+msgstr "Не перемикати режим під час трансляції"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Start in the system tray without opening the settings window."
+msgstr "Програма запускатиметься в області сповіщень без вікна налаштувань."
+
+#: src/xaml/GeneralPage.xaml
+msgid "Start with Windows"
+msgstr "Запускати разом із Windows"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Language"
+msgstr "Мова"
+
+#: src/xaml/AudioPage.xaml
+msgid "Change the default audio device when you switch modes."
+msgstr "Вибраний пристрій стає основним у Windows, коли ви змінюєте режим."
+
+#: src/xaml/AudioPage.xaml
+msgid "Switch audio output"
+msgstr "Перемикати звук"
+
+#: src/xaml/AudioPage.xaml
+msgid "Automatic sends audio to the TV selected under Display."
+msgstr "У режимі «Автоматично» звук надходить на телевізор, вибраний у розділі «Дисплеї»."
+
+#: src/xaml/AudioPage.xaml
+msgid "In game mode"
+msgstr "В ігровому режимі"
+
+#. "Sound" and "calls" are the two default playback devices Windows knows.
+#: src/xaml/AudioPage.xaml
+msgid "Choose Previous audio devices to restore separate outputs for sound and calls."
+msgstr "Виберіть «Попередні пристрої відтворення», щоб окремо відновити пристрої для звуку й викликів."
+
+#. "Sound" and "calls" are the two default playback devices Windows knows.
+#: src/xaml/AudioPage.xaml
+msgid "On desktop"
+msgstr "На робочому столі"
+
+#: src/xaml/DisplayPage.xaml
+msgid "Switch between your game and desktop display layouts."
+msgstr "Використовувати окремі набори дисплеїв для гри й робочого столу."
+
+#: src/xaml/DisplayPage.xaml
+msgid "Switch displays"
+msgstr "Перемикати дисплеї"
+
+#: src/xaml/DisplayPage.xaml
+msgid "Keep the Windows resolution and refresh rate or choose different values for each display."
+msgstr "Для кожного дисплея можна змінити роздільну здатність і частоту оновлення або залишити налаштування Windows."
+
+#: src/xaml/DisplayPage.xaml
+msgid "Displays in game mode"
+msgstr "Дисплеї в ігровому режимі"
+
+#: src/xaml/DisplayPage.xaml
+msgid "No displays found"
+msgstr "Дисплеїв не знайдено"
+
+#: src/xaml/ActionsPage.xaml
+msgid "HDR applies to active game displays. Each display returns to its previous HDR setting afterward."
+msgstr "HDR вмикається лише на активних дисплеях. Після гри BigPictureTV відновлює попередні налаштування HDR для кожного з них."
+
+#: src/xaml/ActionsPage.xaml
+msgid "Turn on HDR"
+msgstr "Вмикати HDR"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Turn off Night Light"
+msgstr "Вимикати нічне світло"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Use the High performance power plan"
+msgstr "Використовувати план живлення «Висока продуктивність»"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Music and videos stay paused when you return to the desktop."
+msgstr "Після повернення на робочий стіл відтворення не відновиться автоматично."
+
+#: src/xaml/ActionsPage.xaml
+msgid "Pause music and videos"
+msgstr "Призупиняти музику й відео"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Close Discord"
+msgstr "Закривати Discord"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "Global shortcut"
+msgstr "Глобальна комбінація клавіш"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "Works even if the TV screen is blank. Pressing it again won’t restart game mode."
+msgstr "Працює навіть без зображення на телевізорі. Повторне натискання не вмикає ігровий режим."
+
+#: src/xaml/HotkeysPage.xaml
+msgid "Shortcuts for other apps"
+msgstr "Комбінації для інших програм"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "No shortcuts added"
+msgstr "Немає комбінацій"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "When game mode starts"
+msgstr "Коли вмикається ігровий режим"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "When returning to desktop"
+msgstr "Під час повернення на робочий стіл"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "BigPictureTV can’t undo actions triggered by shortcuts in other apps."
+msgstr "BigPictureTV не може скасувати дії, які ці комбінації запускають в інших програмах."
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Home Assistant shows whether game mode is on. The sensor is unavailable when BigPictureTV is closed."
+msgstr "Датчик у Home Assistant показує, чи ввімкнено ігровий режим. Коли BigPictureTV не працює, датчик недоступний."
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Publish game mode status over MQTT"
+msgstr "Надсилати стан ігрового режиму через MQTT"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Enter the connection details for your MQTT broker."
+msgstr "Введіть дані для підключення до брокера MQTT."
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "MQTT broker"
+msgstr "Брокер MQTT"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Address and port"
+msgstr "Адреса й порт"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "For example 192.168.1.10"
+msgstr "Наприклад, 192.168.1.10"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Without encryption, others on your network could read your username and password."
+msgstr "Без шифрування інші користувачі мережі можуть перехопити ваше ім’я користувача й пароль."
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Encrypt the connection (TLS)"
+msgstr "Шифрувати з’єднання (TLS)"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "How to configure TLS on the MQTT broker"
+msgstr "Як налаштувати TLS на брокері MQTT"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Leave both fields blank if your broker allows anonymous access."
+msgstr "Залиште обидва поля порожніми, якщо брокер дозволяє анонімний доступ."
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Sign-in"
+msgstr "Облікові дані"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Username"
+msgstr "Ім’я користувача"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Password"
+msgstr "Пароль"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Test connection"
+msgstr "Перевірити з’єднання"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Advanced"
+msgstr "Додатково"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Configure the sensor name, MQTT topics and remote control."
+msgstr "Назва датчика, теми MQTT та дистанційне керування."
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "This name appears in Home Assistant."
+msgstr "Так датчик називатиметься в Home Assistant."
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Sensor name"
+msgstr "Назва датчика"
+
+#. "<base>" stands for the "Base topic" field. Translate the word in the brackets, keep "/state".
+#: src/xaml/HomeAssistantPage.xaml
+msgid "BigPictureTV publishes the current mode to <base>/state."
+msgstr "BigPictureTV надсилає поточний режим у тему <базова тема>/state."
+
+#. "<base>" stands for the "Base topic" field. Translate the word in the brackets, keep "/state".
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Base topic"
+msgstr "Базова тема"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Use the same MQTT discovery prefix as in Home Assistant."
+msgstr "Укажіть той самий префікс автовиявлення MQTT, що й у Home Assistant."
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Discovery prefix"
+msgstr "Префікс автовиявлення"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Turn game mode on or off remotely."
+msgstr "Вмикайте й вимикайте ігровий режим дистанційно."
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Allow commands from Home Assistant"
+msgstr "Дозволити команди з Home Assistant"
+
+#: src/xaml/AboutPage.xaml
+msgid "Updates"
+msgstr "Оновлення"
+
+#: src/xaml/AboutPage.xaml
+msgid "Review the app and Windows versions and your settings before posting publicly on GitHub. The MQTT broker address and credentials are omitted."
+msgstr "Форма містить версії BigPictureTV і Windows та ваші налаштування без адреси брокера MQTT, логіна й пароля. Перевірте дані перед публікацією на GitHub."
+
+#: src/xaml/AboutPage.xaml
+msgid "Report a problem"
+msgstr "Повідомити про проблему"
+
+#: src/xaml/AboutPage.xaml
+msgid "Open form"
+msgstr "Відкрити форму"
+
+#: src/xaml/AboutPage.xaml
+msgid "Restore the default settings for all sections."
+msgstr "Усі розділи матимуть початкові налаштування. Перед скиданням програма запитає підтвердження."
+
+#: src/xaml/AboutPage.xaml
+msgid "Reset all settings"
+msgstr "Скинути всі налаштування"
+
+#: src/xaml/DisplayRow.xaml
+msgid "Resolution"
+msgstr "Роздільна здатність"
+
+#: src/xaml/DisplayRow.xaml
+msgid "Refresh rate"
+msgstr "Частота оновлення"
+
+#: src/xaml/DisplayRow.xaml
+msgid "Turned off in game mode"
+msgstr "Вимкнено в ігровому режимі"
+
+#: src/xaml/HotkeyRow.xaml src/xaml/ShortcutKeys.xaml
+msgctxt "hotkey"
+msgid "Remove"
+msgstr "Видалити"

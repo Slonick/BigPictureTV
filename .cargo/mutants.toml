@@ -1,0 +1,8 @@
+# Code that only builds on Windows: it calls the system and is covered by the
+# smoke test in pull-request.yml instead.
+exclude_globs = ["build.rs", "src/main.rs", "src/app.rs", "src/shortcut.rs", "src/tray.rs", "src/update.rs", "src/sys/**", "src/ui/**", "src/winui/**"]
+minimum_test_timeout = 20
+# Changes that make no difference: `|` and `^` are the same for bits that never
+# overlap, and a retry one clock tick later cannot be observed. Tests do not
+# wait for the disk, see `files::write`.
+exclude_re = ['replace \|=? with \^=? in (detailed_timing|connect_packet|publish_packet|take_packet|pack)', 'replace < with <= in Worker::maintain', 'files.rs.*delete ! in write']

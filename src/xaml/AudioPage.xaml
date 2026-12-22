@@ -1,0 +1,38 @@
+<ScrollViewer
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:BigPictureTV"
+    x:Name="PageAudio"
+    VerticalScrollBarVisibility="Auto"
+    Visibility="Collapsed">
+    <Grid Padding="36,20,36,36">
+        <StackPanel MaxWidth="1000" Spacing="4">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="tr(page):Audio" />
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard
+                    Description="tr:Change the default audio device when you switch modes."
+                    Glyph="&#xE8AB;"
+                    Header="tr:Switch audio output">
+                    <ToggleSwitch x:Name="SwitchAudio" />
+                </local:SettingsCard>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard
+                    Description="tr:Automatic sends audio to the TV selected under Display."
+                    Glyph="&#xE7FC;"
+                    Header="tr:In game mode">
+                    <ComboBox x:Name="GameAudio" MinWidth="280" MaxWidth="360" />
+                </local:SettingsCard>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <!-- TRANSLATORS: "Sound" and "calls" are the two default playback devices Windows knows. -->
+                <local:SettingsCard
+                    Description="tr:Choose Previous audio devices to restore separate outputs for sound and calls."
+                    Glyph="&#xE7F8;"
+                    Header="tr:On desktop">
+                    <ComboBox x:Name="DesktopAudio" MinWidth="280" MaxWidth="360" />
+                </local:SettingsCard>
+            </Border>
+        </StackPanel>
+    </Grid>
+</ScrollViewer>

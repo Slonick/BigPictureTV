@@ -1,0 +1,675 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BigPictureTV\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/app.rs
+msgid "BigPictureTV {version} is available"
+msgstr "Je k dispozici verze BigPictureTV {version}"
+
+#: src/app.rs
+msgid "Open About to install the update."
+msgstr "Aktualizaci nainstalujete v části O aplikaci."
+
+#: src/app.rs src/ui/pages.rs
+msgid "Could not install the update"
+msgstr "Aktualizaci se nepodařilo nainstalovat"
+
+#: src/app.rs
+msgid "BigPictureTV could not start."
+msgstr "BigPictureTV se nepodařilo spustit."
+
+#: src/app.rs
+msgid "Open the download page now?"
+msgstr "Otevřít stránku pro stažení?"
+
+#: src/app.rs
+msgid "BigPictureTV needs Windows 11."
+msgstr "BigPictureTV vyžaduje Windows 11."
+
+#: src/app.rs
+msgid "BigPictureTV requires the Windows App Runtime, a free component from Microsoft."
+msgstr "BigPictureTV vyžaduje Windows App Runtime, bezplatnou součást od Microsoftu."
+
+#: src/mqtt.rs
+msgid "Invalid server name or address: {host}"
+msgstr "„{host}“ není název ani adresa serveru"
+
+#: src/mqtt.rs
+msgid "Server {host} not found"
+msgstr "Server {host} se nepodařilo najít"
+
+#. {reason} is a message from Windows, for example "Access is denied."
+#: src/mqtt.rs
+msgid "Could not connect to {address}: {reason}"
+msgstr "Nepodařilo se připojit k {address}: {reason}"
+
+#: src/mqtt.rs
+msgid "{address} does not accept encrypted connections. Check the TLS port on your broker."
+msgstr "{address} nepřijímá šifrovaná připojení. Zkontrolujte port TLS na brokeru."
+
+#. {reason} is a technical name such as "Untrusted" or "Expired".
+#: src/mqtt.rs
+msgid "Windows does not trust the broker certificate ({reason})"
+msgstr "Windows nedůvěřuje certifikátu brokera ({reason})"
+
+#: src/mqtt.rs
+msgid "No response from the broker"
+msgstr "Broker neodpověděl"
+
+#: src/mqtt.rs
+msgid "The server is not an MQTT broker"
+msgstr "Tento server není broker MQTT"
+
+#: src/mqtt.rs
+msgid "The broker does not support this MQTT version"
+msgstr "Broker nepodporuje tuto verzi protokolu"
+
+#: src/mqtt.rs
+msgid "The broker rejected the client ID"
+msgstr "Broker odmítl ID klienta"
+
+#: src/mqtt.rs
+msgid "The broker is unavailable"
+msgstr "Broker není dostupný"
+
+#: src/mqtt.rs
+msgid "Wrong user name or password"
+msgstr "Nesprávné uživatelské jméno nebo heslo"
+
+#: src/mqtt.rs
+msgid "This account cannot connect to the broker"
+msgstr "Tento uživatel nemá povoleno se připojit"
+
+#: src/mqtt.rs
+msgid "The broker refused the connection (code {code})"
+msgstr "Broker odmítl připojení (kód {code})"
+
+#: src/mqtt.rs
+msgid "Connection lost. Reconnecting…"
+msgstr "Připojení bylo ztraceno. Probíhá další pokus…"
+
+#: src/tray.rs src/ui/pages.rs
+msgid "Game mode"
+msgstr "Herní režim"
+
+#: src/tray.rs src/ui/pages.rs
+msgid "Desktop mode"
+msgstr "Režim plochy"
+
+#: src/tray.rs src/ui/pages.rs src/xaml/HotkeysPage.xaml
+msgid "Return to desktop"
+msgstr "Vrátit se na plochu"
+
+#: src/tray.rs
+msgid "Start game mode"
+msgstr "Zapnout herní režim"
+
+#: src/tray.rs
+msgid "Settings"
+msgstr "Nastavení"
+
+#: src/tray.rs
+msgid "Exit and return to desktop"
+msgstr "Ukončit a vrátit se na plochu"
+
+#: src/tray.rs
+msgid "Exit"
+msgstr "Ukončit"
+
+#: src/ui/display_rows.rs
+msgid "Not connected"
+msgstr "Nepřipojeno"
+
+#: src/ui/display_rows.rs
+msgid "Active"
+msgstr "Teď aktivní"
+
+#: src/ui/display_rows.rs
+msgid "Main display in game mode"
+msgstr "Hlavní obrazovka v herním režimu"
+
+#: src/ui/display_rows.rs
+msgid "Keep current"
+msgstr "Neměnit"
+
+#: src/ui/display_rows.rs
+msgid "{rate} Hz"
+msgstr "{rate} Hz"
+
+#: src/ui/hotkeys.rs
+msgid "Press a shortcut or Esc to cancel"
+msgstr "Stiskněte klávesy, nebo akci zrušte klávesou Esc"
+
+#: src/ui/hotkeys.rs
+msgctxt "hotkey"
+msgid "Add"
+msgstr "Přidat"
+
+#: src/ui/hotkeys.rs
+msgid "Set shortcut"
+msgstr "Nastavit zkratku"
+
+#: src/ui/hotkeys.rs
+msgid "Another app uses {keys}. Choose a different shortcut."
+msgstr "Zkratku {keys} už používá jiná aplikace. Zvolte jinou kombinaci."
+
+#: src/ui/pages.rs
+msgid "Allow commands without encryption?"
+msgstr "Povolit příkazy bez šifrování?"
+
+#: src/ui/pages.rs
+msgid "Someone on your network could read the broker password and turn game mode on or off on this PC."
+msgstr "Někdo ve vaší síti by mohl přečíst heslo k brokeru a zapnout nebo ukončit herní režim na tomto počítači."
+
+#: src/ui/pages.rs
+msgid "Allow"
+msgstr "Povolit"
+
+#: src/ui/pages.rs src/xaml/ActionsPage.xaml
+msgid "If BigPictureTV closes Discord, it reopens it when you return to the desktop."
+msgstr "Discord dostane běžný požadavek na zavření. Pokud se zavře, po návratu na plochu se znovu otevře."
+
+#: src/ui/pages.rs
+msgid "Discord is not installed"
+msgstr "Discord není nainstalovaný"
+
+#: src/ui/pages.rs
+msgid "Use Windows language"
+msgstr "Stejný jako ve Windows"
+
+#: src/ui/pages.rs
+msgid "Your game settings are active."
+msgstr "Obrazovky a zvuk jsou přepnuté na hraní a akce provedené"
+
+#: src/ui/pages.rs
+msgid "Game mode starts when you open the selected window."
+msgstr "Čeká se na otevření okna hry"
+
+#. {window} is the name of a program, for example "Playnite".
+#: src/ui/pages.rs
+msgid "Game mode starts when you open {window}."
+msgstr "Čeká se na otevření okna {window}"
+
+#: src/ui/pages.rs
+msgid "Try game mode"
+msgstr "Vyzkoušet herní režim"
+
+#. {items} is a list such as "audio output and Night Light".
+#: src/ui/pages.rs
+msgid "The previous session ended unexpectedly. Restoring: {items}."
+msgstr "Poslední relace byla přerušena. Obnovuje se, co zbývá: {items}."
+
+#: src/ui/pages.rs
+msgctxt "MQTT"
+msgid "Turned off"
+msgstr "Vypnuto"
+
+#: src/ui/pages.rs
+msgid "Enter the MQTT broker address to connect."
+msgstr "Pokud se chcete připojit, zadejte adresu brokera"
+
+#: src/ui/pages.rs
+msgid "Connecting…"
+msgstr "Připojování…"
+
+#: src/ui/pages.rs
+msgid "Connected"
+msgstr "Připojeno"
+
+#: src/ui/pages.rs
+msgid "Connection failed: {reason}"
+msgstr "Nepřipojeno: {reason}"
+
+#: src/ui/pages.rs
+msgid "Windows could not encrypt the password. You’ll need to enter it again the next time you start BigPictureTV."
+msgstr "Systému Windows se nepodařilo zašifrovat heslo, proto se neuložilo. Bude fungovat, dokud aplikaci nezavřete."
+
+#: src/ui/pages.rs
+msgid "BigPictureTV checks for updates daily."
+msgstr "BigPictureTV kontroluje aktualizace každý den."
+
+#: src/ui/pages.rs
+msgid "Checking for updates…"
+msgstr "Kontrolují se aktualizace…"
+
+#: src/ui/pages.rs
+msgid "You have the latest version."
+msgstr "Aplikace je aktuální"
+
+#: src/ui/pages.rs
+msgid "Version {version} is available"
+msgstr "Je k dispozici verze {version}"
+
+#: src/ui/pages.rs
+msgid "Downloading version {version}…"
+msgstr "Stahuje se verze {version}…"
+
+#: src/ui/pages.rs
+msgid "Could not check for updates"
+msgstr "Aktualizace se nepodařilo zkontrolovat"
+
+#: src/ui/pages.rs
+msgid "Could not verify the signature of update {new}. Your current version is still installed."
+msgstr "Aktualizace {new} se nenainstalovala, protože se nepodařilo ověřit její podpis. Zůstala stávající verze."
+
+#: src/ui/pages.rs
+msgid "Install update"
+msgstr "Nainstalovat aktualizaci"
+
+#: src/ui/pages.rs
+msgid "Try again"
+msgstr "Zkusit znovu"
+
+#: src/ui/pages.rs
+msgid "Check for updates"
+msgstr "Zkontrolovat aktualizace"
+
+#: src/ui/pages.rs
+msgid "Reset all settings?"
+msgstr "Resetovat všechna nastavení?"
+
+#: src/ui/pages.rs
+msgid "This will replace your settings in every section with the defaults. You can’t undo this change."
+msgstr "Všechny oddíly se vrátí do stavu, v jakém byly při prvním spuštění aplikace."
+
+#: src/ui/pages.rs src/xaml/AboutPage.xaml
+msgid "Reset"
+msgstr "Resetovat"
+
+#: src/ui/pages.rs
+msgid "Cancel"
+msgstr "Zrušit"
+
+#: src/ui/pages.rs
+msgid "Disconnected device"
+msgstr "Zařízení, které teď není připojené"
+
+#: src/ui/pages.rs
+msgid "Automatic (TV via HDMI)"
+msgstr "Automaticky (zvuk televizoru přes HDMI)"
+
+#: src/ui/pages.rs
+msgid "Previous audio devices"
+msgstr "Zařízení používaná před herním režimem"
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "Night Light"
+msgstr "noční osvětlení"
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "power plan"
+msgstr "plán napájení"
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "displays"
+msgstr "obrazovky"
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "audio output"
+msgstr "zvukový výstup"
+
+#. Joins the last part of a list, such as "displays, HDR" and "audio output".
+#: src/xaml/mod.rs
+msgid "{items} and {next}"
+msgstr "{items} a {next}"
+
+#. Joins the parts of a list before the last one, such as "displays" and "HDR".
+#: src/xaml/mod.rs
+msgid "{items}, {next}"
+msgstr "{items}, {next}"
+
+#: src/xaml/mod.rs
+msgid "Version {version}"
+msgstr "Verze {version}"
+
+#: src/xaml/MainWindow.xaml src/xaml/GeneralPage.xaml
+msgctxt "page"
+msgid "General"
+msgstr "Obecné"
+
+#: src/xaml/MainWindow.xaml src/xaml/AudioPage.xaml
+msgctxt "page"
+msgid "Audio"
+msgstr "Zvuk"
+
+#: src/xaml/MainWindow.xaml src/xaml/DisplayPage.xaml
+msgctxt "page"
+msgid "Display"
+msgstr "Obrazovka"
+
+#: src/xaml/MainWindow.xaml src/xaml/ActionsPage.xaml
+msgctxt "page"
+msgid "Actions"
+msgstr "Akce"
+
+#: src/xaml/MainWindow.xaml src/xaml/HotkeysPage.xaml
+msgctxt "page"
+msgid "Hotkeys"
+msgstr "Klávesové zkratky"
+
+#: src/xaml/MainWindow.xaml src/xaml/AboutPage.xaml
+msgctxt "page"
+msgid "About"
+msgstr "O aplikaci"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Waiting for a display"
+msgstr "Čeká se na obrazovku."
+
+#: src/xaml/GeneralPage.xaml
+msgid "A selected display is unavailable. BigPictureTV will switch automatically when it’s ready."
+msgstr "Obrazovka vybraná pro herní režim zatím nemá obraz. Přepnutí bude pokračovat, jakmile ho bude mít."
+
+#: src/xaml/GeneralPage.xaml
+msgid "Could not switch displays"
+msgstr "Obrazovky se nepřepnuly."
+
+#: src/xaml/GeneralPage.xaml
+msgid "BigPictureTV couldn’t save the current display layout. The displays stayed as they were. Audio and other actions were unaffected."
+msgstr "Aplikaci BigPictureTV se nepodařilo uložit aktuální rozložení obrazovek, proto je nechala beze změny. Zvuk se přepnul a akce se provedly."
+
+#: src/xaml/GeneralPage.xaml
+msgid "Display mode unchanged"
+msgstr "Režim obrazovky se nezměnil."
+
+#: src/xaml/GeneralPage.xaml
+msgid "Windows couldn’t apply the selected resolution or refresh rate. Try different values in Display."
+msgstr "Windows odmítly rozlišení nebo obnovovací frekvenci vybranou v části Obrazovka. Obrazovka si ponechá současný režim."
+
+#: src/xaml/GeneralPage.xaml
+msgid "Restoring desktop settings…"
+msgstr "Dokončuje se návrat na plochu."
+
+#: src/xaml/GeneralPage.xaml
+msgid "Opening this window starts game mode."
+msgstr "Herní režim se zapne, když se otevře toto okno"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Game window"
+msgstr "Okno hry"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Part of the window title"
+msgstr "Část názvu okna"
+
+#: src/xaml/GeneralPage.xaml
+msgctxt "game window"
+msgid "Custom"
+msgstr "Jiné okno"
+
+#: src/xaml/GeneralPage.xaml
+msgid "BigPictureTV clicks the Big Picture window only when it’s in the foreground."
+msgstr "Klikne jen do okna Big Picture, a to jen tehdy, když je v popředí"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Skip the Big Picture intro"
+msgstr "Přeskakovat úvodní video Big Picture"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Game mode won’t start automatically during a Sunshine stream."
+msgstr "Během streamování přes Sunshine se režim nepřepne"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Stay on desktop while streaming"
+msgstr "Zůstat na ploše při streamování"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Start in the system tray without opening the settings window."
+msgstr "Běží nenápadně v oznamovací oblasti"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Start with Windows"
+msgstr "Spouštět společně s Windows"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Language"
+msgstr "Jazyk"
+
+#: src/xaml/AudioPage.xaml
+msgid "Change the default audio device when you switch modes."
+msgstr "Měnit výchozí zařízení pro přehrávání při změně režimu"
+
+#: src/xaml/AudioPage.xaml
+msgid "Switch audio output"
+msgstr "Přepínat zvukový výstup"
+
+#: src/xaml/AudioPage.xaml
+msgid "Automatic sends audio to the TV selected under Display."
+msgstr "Možnost „Automaticky“ použije zvukový výstup televizoru zaškrtnutého na stránce „Obrazovka“"
+
+#: src/xaml/AudioPage.xaml
+msgid "In game mode"
+msgstr "V herním režimu"
+
+#. "Sound" and "calls" are the two default playback devices Windows knows.
+#: src/xaml/AudioPage.xaml
+msgid "Choose Previous audio devices to restore separate outputs for sound and calls."
+msgstr "Zvuk i hovory se vrátí každý na své předchozí zařízení"
+
+#. "Sound" and "calls" are the two default playback devices Windows knows.
+#: src/xaml/AudioPage.xaml
+msgid "On desktop"
+msgstr "V režimu plochy"
+
+#: src/xaml/DisplayPage.xaml
+msgid "Switch between your game and desktop display layouts."
+msgstr "Měnit aktivní obrazovky při změně režimu"
+
+#: src/xaml/DisplayPage.xaml
+msgid "Switch displays"
+msgstr "Přepínat obrazovky"
+
+#: src/xaml/DisplayPage.xaml
+msgid "Keep the Windows resolution and refresh rate or choose different values for each display."
+msgstr "Rozlišení a obnovovací frekvence zůstanou podle nastavení Windows, pokud je tady nezměníte"
+
+#: src/xaml/DisplayPage.xaml
+msgid "Displays in game mode"
+msgstr "Obrazovky v herním režimu"
+
+#: src/xaml/DisplayPage.xaml
+msgid "No displays found"
+msgstr "Nenašly se žádné obrazovky"
+
+#: src/xaml/ActionsPage.xaml
+msgid "HDR applies to active game displays. Each display returns to its previous HDR setting afterward."
+msgstr "Jen na obrazovkách používaných v herním režimu. Každá se pak vrátí ke svému nastavení."
+
+#: src/xaml/ActionsPage.xaml
+msgid "Turn on HDR"
+msgstr "Zapínat HDR"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Turn off Night Light"
+msgstr "Vypínat noční osvětlení"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Use the High performance power plan"
+msgstr "Používat plán napájení „Vysoký výkon“"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Music and videos stay paused when you return to the desktop."
+msgstr "Po návratu na plochu zůstane hudba i video pozastavené."
+
+#: src/xaml/ActionsPage.xaml
+msgid "Pause music and videos"
+msgstr "Pozastavovat přehrávání médií"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Close Discord"
+msgstr "Zavírat Discord"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "Global shortcut"
+msgstr "Vaše zkratka"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "Works even if the TV screen is blank. Pressing it again won’t restart game mode."
+msgstr "Funguje kdekoli, i když je televizor bez obrazu. Opakované stisknutí nic neudělá."
+
+#: src/xaml/HotkeysPage.xaml
+msgid "Shortcuts for other apps"
+msgstr "Odesílané do jiných aplikací"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "No shortcuts added"
+msgstr "Zatím žádné klávesové zkratky"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "When game mode starts"
+msgstr "Při zapnutí herního režimu"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "When returning to desktop"
+msgstr "Při návratu na plochu"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "BigPictureTV can’t undo actions triggered by shortcuts in other apps."
+msgstr "Tyto zkratky se jen odešlou. BigPictureTV nemůže vrátit zpět, co zkratka udělá v jiné aplikaci."
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Home Assistant shows whether game mode is on. The sensor is unavailable when BigPictureTV is closed."
+msgstr "Oznamuje, který režim je zapnutý, a když aplikace neběží, ukazuje počítač jako nedostupný"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Publish game mode status over MQTT"
+msgstr "Publikovat stav přes MQTT"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Enter the connection details for your MQTT broker."
+msgstr "Kde běží váš broker MQTT"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "MQTT broker"
+msgstr "Broker"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Address and port"
+msgstr "Adresa a port"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "For example 192.168.1.10"
+msgstr "Například 192.168.1.10"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Without encryption, others on your network could read your username and password."
+msgstr "Bez šifrování se uživatelské jméno a heslo přenášejí po síti nechráněné"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Encrypt the connection (TLS)"
+msgstr "Šifrovat připojení (TLS)"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "How to configure TLS on the MQTT broker"
+msgstr "Jak nastavit šifrování na brokeru"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Leave both fields blank if your broker allows anonymous access."
+msgstr "Pokud broker nevyžaduje přihlášení, nechte prázdné"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Sign-in"
+msgstr "Přihlášení"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Username"
+msgstr "Uživatelské jméno"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Password"
+msgstr "Heslo"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Test connection"
+msgstr "Otestovat připojení"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Advanced"
+msgstr "Upřesnit"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Configure the sensor name, MQTT topics and remote control."
+msgstr "Název entity, témata a vzdálené příkazy. Výchozí hodnoty většinou vyhovují."
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "This name appears in Home Assistant."
+msgstr "Název senzoru v Home Assistant"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Sensor name"
+msgstr "Název entity"
+
+#. "<base>" stands for the "Base topic" field. Translate the word in the brackets, keep "/state".
+#: src/xaml/HomeAssistantPage.xaml
+msgid "BigPictureTV publishes the current mode to <base>/state."
+msgstr "Stav se publikuje do <základ>/state"
+
+#. "<base>" stands for the "Base topic" field. Translate the word in the brackets, keep "/state".
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Base topic"
+msgstr "Základní téma"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Use the same MQTT discovery prefix as in Home Assistant."
+msgstr "Musí se shodovat s předponou zjišťování MQTT v Home Assistant"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Discovery prefix"
+msgstr "Předpona zjišťování"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Turn game mode on or off remotely."
+msgstr "Vzdálené zapnutí herního režimu nebo návrat na plochu."
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Allow commands from Home Assistant"
+msgstr "Povolit příkazy z Home Assistant"
+
+#: src/xaml/AboutPage.xaml
+msgid "Updates"
+msgstr "Aktualizace"
+
+#: src/xaml/AboutPage.xaml
+msgid "Review the app and Windows versions and your settings before posting publicly on GitHub. The MQTT broker address and credentials are omitted."
+msgstr "Před zveřejněním na GitHubu zkontrolujte verze aplikace a Windows a svá nastavení. Adresa a přihlašovací údaje brokeru MQTT se neuvádějí."
+
+#: src/xaml/AboutPage.xaml
+msgid "Report a problem"
+msgstr "Nahlásit problém"
+
+#: src/xaml/AboutPage.xaml
+msgid "Open form"
+msgstr "Otevřít formulář"
+
+#: src/xaml/AboutPage.xaml
+msgid "Restore the default settings for all sections."
+msgstr "Obnoví výchozí nastavení ve všech sekcích."
+
+#: src/xaml/AboutPage.xaml
+msgid "Reset all settings"
+msgstr "Resetovat všechna nastavení"
+
+#: src/xaml/DisplayRow.xaml
+msgid "Resolution"
+msgstr "Rozlišení"
+
+#: src/xaml/DisplayRow.xaml
+msgid "Refresh rate"
+msgstr "Obnovovací frekvence"
+
+#: src/xaml/DisplayRow.xaml
+msgid "Turned off in game mode"
+msgstr "V herním režimu vypnutá"
+
+#: src/xaml/HotkeyRow.xaml src/xaml/ShortcutKeys.xaml
+msgctxt "hotkey"
+msgid "Remove"
+msgstr "Odebrat"

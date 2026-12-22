@@ -1,0 +1,675 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BigPictureTV\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/app.rs
+msgid "BigPictureTV {version} is available"
+msgstr "BigPictureTV 有新版本 {version}"
+
+#: src/app.rs
+msgid "Open About to install the update."
+msgstr "打开“关于”页面安装更新。"
+
+#: src/app.rs src/ui/pages.rs
+msgid "Could not install the update"
+msgstr "无法安装更新"
+
+#: src/app.rs
+msgid "BigPictureTV could not start."
+msgstr "无法启动 BigPictureTV。"
+
+#: src/app.rs
+msgid "Open the download page now?"
+msgstr "现在打开下载页面吗？"
+
+#: src/app.rs
+msgid "BigPictureTV needs Windows 11."
+msgstr "BigPictureTV 需要 Windows 11。"
+
+#: src/app.rs
+msgid "BigPictureTV requires the Windows App Runtime, a free component from Microsoft."
+msgstr "BigPictureTV 需要 Windows App Runtime，这是 Microsoft 提供的免费组件。"
+
+#: src/mqtt.rs
+msgid "Invalid server name or address: {host}"
+msgstr "“{host}”不是服务器的名称或地址"
+
+#: src/mqtt.rs
+msgid "Server {host} not found"
+msgstr "找不到 {host}"
+
+#. {reason} is a message from Windows, for example "Access is denied."
+#: src/mqtt.rs
+msgid "Could not connect to {address}: {reason}"
+msgstr "无法连接到 {address}：{reason}"
+
+#: src/mqtt.rs
+msgid "{address} does not accept encrypted connections. Check the TLS port on your broker."
+msgstr "{address} 不接受加密连接。请检查 MQTT 代理的 TLS 端口。"
+
+#. {reason} is a technical name such as "Untrusted" or "Expired".
+#: src/mqtt.rs
+msgid "Windows does not trust the broker certificate ({reason})"
+msgstr "Windows 不信任代理的证书（{reason}）"
+
+#: src/mqtt.rs
+msgid "No response from the broker"
+msgstr "代理没有响应"
+
+#: src/mqtt.rs
+msgid "The server is not an MQTT broker"
+msgstr "该服务器不是 MQTT 代理"
+
+#: src/mqtt.rs
+msgid "The broker does not support this MQTT version"
+msgstr "代理不支持此协议版本"
+
+#: src/mqtt.rs
+msgid "The broker rejected the client ID"
+msgstr "代理拒绝了客户端 ID"
+
+#: src/mqtt.rs
+msgid "The broker is unavailable"
+msgstr "代理不可用"
+
+#: src/mqtt.rs
+msgid "Wrong user name or password"
+msgstr "用户名或密码错误"
+
+#: src/mqtt.rs
+msgid "This account cannot connect to the broker"
+msgstr "此用户无权连接"
+
+#: src/mqtt.rs
+msgid "The broker refused the connection (code {code})"
+msgstr "代理拒绝连接（代码 {code}）"
+
+#: src/mqtt.rs
+msgid "Connection lost. Reconnecting…"
+msgstr "连接已断开，正在重试…"
+
+#: src/tray.rs src/ui/pages.rs
+msgid "Game mode"
+msgstr "游戏模式"
+
+#: src/tray.rs src/ui/pages.rs
+msgid "Desktop mode"
+msgstr "桌面模式"
+
+#: src/tray.rs src/ui/pages.rs src/xaml/HotkeysPage.xaml
+msgid "Return to desktop"
+msgstr "返回桌面"
+
+#: src/tray.rs
+msgid "Start game mode"
+msgstr "启动游戏模式"
+
+#: src/tray.rs
+msgid "Settings"
+msgstr "设置"
+
+#: src/tray.rs
+msgid "Exit and return to desktop"
+msgstr "退出并返回桌面"
+
+#: src/tray.rs
+msgid "Exit"
+msgstr "退出"
+
+#: src/ui/display_rows.rs
+msgid "Not connected"
+msgstr "未连接"
+
+#: src/ui/display_rows.rs
+msgid "Active"
+msgstr "当前正在使用"
+
+#: src/ui/display_rows.rs
+msgid "Main display in game mode"
+msgstr "游戏模式下的主显示器"
+
+#: src/ui/display_rows.rs
+msgid "Keep current"
+msgstr "保持不变"
+
+#: src/ui/display_rows.rs
+msgid "{rate} Hz"
+msgstr "{rate} Hz"
+
+#: src/ui/hotkeys.rs
+msgid "Press a shortcut or Esc to cancel"
+msgstr "请按下组合键，或按 Esc 取消"
+
+#: src/ui/hotkeys.rs
+msgctxt "hotkey"
+msgid "Add"
+msgstr "添加"
+
+#: src/ui/hotkeys.rs
+msgid "Set shortcut"
+msgstr "设置快捷键"
+
+#: src/ui/hotkeys.rs
+msgid "Another app uses {keys}. Choose a different shortcut."
+msgstr "{keys} 已被其他应用占用。请选择其他组合键。"
+
+#: src/ui/pages.rs
+msgid "Allow commands without encryption?"
+msgstr "允许未加密的命令？"
+
+#: src/ui/pages.rs
+msgid "Someone on your network could read the broker password and turn game mode on or off on this PC."
+msgstr "网络中的其他人可能会读取代理的密码，并在此电脑上启动或结束游戏模式。"
+
+#: src/ui/pages.rs
+msgid "Allow"
+msgstr "允许"
+
+#: src/ui/pages.rs src/xaml/ActionsPage.xaml
+msgid "If BigPictureTV closes Discord, it reopens it when you return to the desktop."
+msgstr "以正常方式关闭，不会强制结束。如果是由本应用关闭的，返回桌面后会重新打开。"
+
+#: src/ui/pages.rs
+msgid "Discord is not installed"
+msgstr "未安装 Discord"
+
+#: src/ui/pages.rs
+msgid "Use Windows language"
+msgstr "与 Windows 相同"
+
+#: src/ui/pages.rs
+msgid "Your game settings are active."
+msgstr "显示器、音频和操作均已切换，可以开始玩游戏"
+
+#: src/ui/pages.rs
+msgid "Game mode starts when you open the selected window."
+msgstr "正在等待游戏窗口打开"
+
+#. {window} is the name of a program, for example "Playnite".
+#: src/ui/pages.rs
+msgid "Game mode starts when you open {window}."
+msgstr "正在等待 {window} 打开"
+
+#: src/ui/pages.rs
+msgid "Try game mode"
+msgstr "试用游戏模式"
+
+#. {items} is a list such as "audio output and Night Light".
+#: src/ui/pages.rs
+msgid "The previous session ended unexpectedly. Restoring: {items}."
+msgstr "上次会话意外中断。正在恢复其余项目：{items}。"
+
+#: src/ui/pages.rs
+msgctxt "MQTT"
+msgid "Turned off"
+msgstr "已关闭"
+
+#: src/ui/pages.rs
+msgid "Enter the MQTT broker address to connect."
+msgstr "输入代理地址即可连接"
+
+#: src/ui/pages.rs
+msgid "Connecting…"
+msgstr "正在连接…"
+
+#: src/ui/pages.rs
+msgid "Connected"
+msgstr "已连接"
+
+#: src/ui/pages.rs
+msgid "Connection failed: {reason}"
+msgstr "未连接：{reason}"
+
+#: src/ui/pages.rs
+msgid "Windows could not encrypt the password. You’ll need to enter it again the next time you start BigPictureTV."
+msgstr "Windows 无法加密密码，因此未保存。在应用关闭前，该密码仍然有效。"
+
+#: src/ui/pages.rs
+msgid "BigPictureTV checks for updates daily."
+msgstr "BigPictureTV 每天检查更新。"
+
+#: src/ui/pages.rs
+msgid "Checking for updates…"
+msgstr "正在检查更新…"
+
+#: src/ui/pages.rs
+msgid "You have the latest version."
+msgstr "已是最新版本"
+
+#: src/ui/pages.rs
+msgid "Version {version} is available"
+msgstr "有新版本 {version}"
+
+#: src/ui/pages.rs
+msgid "Downloading version {version}…"
+msgstr "正在下载版本 {version}…"
+
+#: src/ui/pages.rs
+msgid "Could not check for updates"
+msgstr "无法检查更新"
+
+#: src/ui/pages.rs
+msgid "Could not verify the signature of update {new}. Your current version is still installed."
+msgstr "无法验证更新 {new} 的签名，因此未安装。已保留当前版本。"
+
+#: src/ui/pages.rs
+msgid "Install update"
+msgstr "安装更新"
+
+#: src/ui/pages.rs
+msgid "Try again"
+msgstr "重试"
+
+#: src/ui/pages.rs
+msgid "Check for updates"
+msgstr "检查更新"
+
+#: src/ui/pages.rs
+msgid "Reset all settings?"
+msgstr "要重置所有设置吗？"
+
+#: src/ui/pages.rs
+msgid "This will replace your settings in every section with the defaults. You can’t undo this change."
+msgstr "所有设置都将恢复到首次启动应用时的状态。"
+
+#: src/ui/pages.rs src/xaml/AboutPage.xaml
+msgid "Reset"
+msgstr "重置"
+
+#: src/ui/pages.rs
+msgid "Cancel"
+msgstr "取消"
+
+#: src/ui/pages.rs
+msgid "Disconnected device"
+msgstr "当前未连接的设备"
+
+#: src/ui/pages.rs
+msgid "Automatic (TV via HDMI)"
+msgstr "自动（电视的 HDMI 音频）"
+
+#: src/ui/pages.rs
+msgid "Previous audio devices"
+msgstr "进入游戏模式前使用的设备"
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "Night Light"
+msgstr "夜间模式"
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "power plan"
+msgstr "电源计划"
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "displays"
+msgstr "显示器"
+
+#: src/xaml/mod.rs
+msgctxt "restoring"
+msgid "audio output"
+msgstr "音频输出"
+
+#. Joins the last part of a list, such as "displays, HDR" and "audio output".
+#: src/xaml/mod.rs
+msgid "{items} and {next}"
+msgstr "{items}、{next}"
+
+#. Joins the parts of a list before the last one, such as "displays" and "HDR".
+#: src/xaml/mod.rs
+msgid "{items}, {next}"
+msgstr "{items}、{next}"
+
+#: src/xaml/mod.rs
+msgid "Version {version}"
+msgstr "版本 {version}"
+
+#: src/xaml/MainWindow.xaml src/xaml/GeneralPage.xaml
+msgctxt "page"
+msgid "General"
+msgstr "常规"
+
+#: src/xaml/MainWindow.xaml src/xaml/AudioPage.xaml
+msgctxt "page"
+msgid "Audio"
+msgstr "音频"
+
+#: src/xaml/MainWindow.xaml src/xaml/DisplayPage.xaml
+msgctxt "page"
+msgid "Display"
+msgstr "显示器"
+
+#: src/xaml/MainWindow.xaml src/xaml/ActionsPage.xaml
+msgctxt "page"
+msgid "Actions"
+msgstr "操作"
+
+#: src/xaml/MainWindow.xaml src/xaml/HotkeysPage.xaml
+msgctxt "page"
+msgid "Hotkeys"
+msgstr "快捷键"
+
+#: src/xaml/MainWindow.xaml src/xaml/AboutPage.xaml
+msgctxt "page"
+msgid "About"
+msgstr "关于"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Waiting for a display"
+msgstr "正在等待显示器。"
+
+#: src/xaml/GeneralPage.xaml
+msgid "A selected display is unavailable. BigPictureTV will switch automatically when it’s ready."
+msgstr "为游戏模式选择的显示器尚未显示画面。一旦显示，将继续切换。"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Could not switch displays"
+msgstr "未切换显示器。"
+
+#: src/xaml/GeneralPage.xaml
+msgid "BigPictureTV couldn’t save the current display layout. The displays stayed as they were. Audio and other actions were unaffected."
+msgstr "BigPictureTV 无法保存当前的显示器布局，因此未更改显示器。音频和操作仍已生效。"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Display mode unchanged"
+msgstr "未更改显示模式。"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Windows couldn’t apply the selected resolution or refresh rate. Try different values in Display."
+msgstr "Windows 拒绝了在“显示器”中选择的分辨率或刷新率。显示器保持当前模式。"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Restoring desktop settings…"
+msgstr "正在完成返回桌面的操作。"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Opening this window starts game mode."
+msgstr "此窗口打开时启动游戏模式"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Game window"
+msgstr "游戏窗口"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Part of the window title"
+msgstr "窗口标题中的部分文字"
+
+#: src/xaml/GeneralPage.xaml
+msgctxt "game window"
+msgid "Custom"
+msgstr "其他程序"
+
+#: src/xaml/GeneralPage.xaml
+msgid "BigPictureTV clicks the Big Picture window only when it’s in the foreground."
+msgstr "仅点击 Big Picture 窗口，且仅在该窗口位于最前面时点击"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Skip the Big Picture intro"
+msgstr "跳过 Big Picture 开场动画"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Game mode won’t start automatically during a Sunshine stream."
+msgstr "正在进行 Sunshine 串流时不切换模式"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Stay on desktop while streaming"
+msgstr "串流时保持桌面模式"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Start in the system tray without opening the settings window."
+msgstr "在系统托盘中安静运行"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Start with Windows"
+msgstr "随 Windows 启动"
+
+#: src/xaml/GeneralPage.xaml
+msgid "Language"
+msgstr "语言"
+
+#: src/xaml/AudioPage.xaml
+msgid "Change the default audio device when you switch modes."
+msgstr "切换模式时更改默认播放设备"
+
+#: src/xaml/AudioPage.xaml
+msgid "Switch audio output"
+msgstr "切换音频输出"
+
+#: src/xaml/AudioPage.xaml
+msgid "Automatic sends audio to the TV selected under Display."
+msgstr "“自动”会使用在“显示器”中勾选的电视的音频输出"
+
+#: src/xaml/AudioPage.xaml
+msgid "In game mode"
+msgstr "游戏模式"
+
+#. "Sound" and "calls" are the two default playback devices Windows knows.
+#: src/xaml/AudioPage.xaml
+msgid "Choose Previous audio devices to restore separate outputs for sound and calls."
+msgstr "声音和通话会分别恢复到之前使用的设备"
+
+#. "Sound" and "calls" are the two default playback devices Windows knows.
+#: src/xaml/AudioPage.xaml
+msgid "On desktop"
+msgstr "桌面模式"
+
+#: src/xaml/DisplayPage.xaml
+msgid "Switch between your game and desktop display layouts."
+msgstr "切换模式时更改启用的显示器"
+
+#: src/xaml/DisplayPage.xaml
+msgid "Switch displays"
+msgstr "切换显示器"
+
+#: src/xaml/DisplayPage.xaml
+msgid "Keep the Windows resolution and refresh rate or choose different values for each display."
+msgstr "除非在此处更改，否则分辨率和刷新率将沿用 Windows 中的设置"
+
+#: src/xaml/DisplayPage.xaml
+msgid "Displays in game mode"
+msgstr "游戏模式下的显示器"
+
+#: src/xaml/DisplayPage.xaml
+msgid "No displays found"
+msgstr "未找到显示器"
+
+#: src/xaml/ActionsPage.xaml
+msgid "HDR applies to active game displays. Each display returns to its previous HDR setting afterward."
+msgstr "仅应用于游戏模式下使用的显示器。之后每台显示器会恢复各自的设置。"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Turn on HDR"
+msgstr "打开 HDR"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Turn off Night Light"
+msgstr "关闭夜间模式"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Use the High performance power plan"
+msgstr "使用“高性能”电源计划"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Music and videos stay paused when you return to the desktop."
+msgstr "返回桌面后，音乐和视频仍会保持暂停。"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Pause music and videos"
+msgstr "暂停媒体播放"
+
+#: src/xaml/ActionsPage.xaml
+msgid "Close Discord"
+msgstr "关闭 Discord"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "Global shortcut"
+msgstr "你的快捷键"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "Works even if the TV screen is blank. Pressing it again won’t restart game mode."
+msgstr "在任何界面都有效，即使电视没有画面也能使用。重复按下不会有任何影响。"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "Shortcuts for other apps"
+msgstr "发送到其他应用"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "No shortcuts added"
+msgstr "还没有快捷键"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "When game mode starts"
+msgstr "启动游戏模式时"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "When returning to desktop"
+msgstr "返回桌面时"
+
+#: src/xaml/HotkeysPage.xaml
+msgid "BigPictureTV can’t undo actions triggered by shortcuts in other apps."
+msgstr "快捷键会原样发送。BigPictureTV 无法撤消快捷键在其他应用中执行的操作。"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Home Assistant shows whether game mode is on. The sensor is unavailable when BigPictureTV is closed."
+msgstr "发送当前模式（游戏或桌面），并在应用未运行时将电脑显示为不可用"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Publish game mode status over MQTT"
+msgstr "通过 MQTT 发布状态"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Enter the connection details for your MQTT broker."
+msgstr "MQTT 代理所在的主机"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "MQTT broker"
+msgstr "代理"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Address and port"
+msgstr "地址和端口"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "For example 192.168.1.10"
+msgstr "例如 192.168.1.10"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Without encryption, others on your network could read your username and password."
+msgstr "如果不加密，用户名和密码会以明文形式在网络中传输"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Encrypt the connection (TLS)"
+msgstr "加密连接（TLS）"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "How to configure TLS on the MQTT broker"
+msgstr "如何在代理上设置加密"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Leave both fields blank if your broker allows anonymous access."
+msgstr "如果代理允许匿名连接，请留空"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Sign-in"
+msgstr "登录"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Username"
+msgstr "用户名"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Password"
+msgstr "密码"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Test connection"
+msgstr "测试连接"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Advanced"
+msgstr "高级"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Configure the sensor name, MQTT topics and remote control."
+msgstr "实体名称、主题和远程命令。默认值适用于大多数情况。"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "This name appears in Home Assistant."
+msgstr "Home Assistant 中的传感器名称"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Sensor name"
+msgstr "实体名称"
+
+#. "<base>" stands for the "Base topic" field. Translate the word in the brackets, keep "/state".
+#: src/xaml/HomeAssistantPage.xaml
+msgid "BigPictureTV publishes the current mode to <base>/state."
+msgstr "状态会发布到 <基础主题>/state"
+
+#. "<base>" stands for the "Base topic" field. Translate the word in the brackets, keep "/state".
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Base topic"
+msgstr "基础主题"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Use the same MQTT discovery prefix as in Home Assistant."
+msgstr "必须与 Home Assistant 中的 MQTT 发现前缀一致"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Discovery prefix"
+msgstr "发现前缀"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Turn game mode on or off remotely."
+msgstr "远程启动游戏模式或返回桌面。"
+
+#: src/xaml/HomeAssistantPage.xaml
+msgid "Allow commands from Home Assistant"
+msgstr "允许来自 Home Assistant 的命令"
+
+#: src/xaml/AboutPage.xaml
+msgid "Updates"
+msgstr "更新"
+
+#: src/xaml/AboutPage.xaml
+msgid "Review the app and Windows versions and your settings before posting publicly on GitHub. The MQTT broker address and credentials are omitted."
+msgstr "在 GitHub 上公开发布前，请核对应用版本、Windows 版本和设置。表单不包含 MQTT 代理地址和登录凭据。"
+
+#: src/xaml/AboutPage.xaml
+msgid "Report a problem"
+msgstr "报告问题"
+
+#: src/xaml/AboutPage.xaml
+msgid "Open form"
+msgstr "打开表单"
+
+#: src/xaml/AboutPage.xaml
+msgid "Restore the default settings for all sections."
+msgstr "将所有分区的设置恢复为默认值。"
+
+#: src/xaml/AboutPage.xaml
+msgid "Reset all settings"
+msgstr "重置所有设置"
+
+#: src/xaml/DisplayRow.xaml
+msgid "Resolution"
+msgstr "分辨率"
+
+#: src/xaml/DisplayRow.xaml
+msgid "Refresh rate"
+msgstr "刷新率"
+
+#: src/xaml/DisplayRow.xaml
+msgid "Turned off in game mode"
+msgstr "在游戏模式下关闭"
+
+#: src/xaml/HotkeyRow.xaml src/xaml/ShortcutKeys.xaml
+msgctxt "hotkey"
+msgid "Remove"
+msgstr "删除"

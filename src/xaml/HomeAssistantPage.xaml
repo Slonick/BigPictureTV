@@ -1,0 +1,134 @@
+<ScrollViewer
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:BigPictureTV"
+    x:Name="PageHomeAssistant"
+    VerticalScrollBarVisibility="Auto"
+    Visibility="Collapsed">
+    <Grid Padding="36,20,36,36">
+        <StackPanel MaxWidth="1000" Spacing="4">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="Home Assistant" />
+            <Border Style="{StaticResource CardStyle}">
+                <local:SettingsCard
+                    Description="tr:Home Assistant shows whether game mode is on. The sensor is unavailable when BigPictureTV is closed."
+                    Glyph="&#xE8AB;"
+                    Header="tr:Publish game mode status over MQTT">
+                    <ToggleSwitch x:Name="MqttEnabled" />
+                </local:SettingsCard>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <local:SettingsCard
+                        Description="tr:Enter the connection details for your MQTT broker."
+                        Glyph="&#xE968;"
+                        Header="tr:MQTT broker" />
+                    <local:SettingsRow Header="tr:Address and port">
+                        <TextBox
+                            x:Name="MqttHost"
+                            Width="240"
+                            PlaceholderText="tr:For example 192.168.1.10" />
+                        <NumberBox
+                            x:Name="MqttPort"
+                            Width="96"
+                            Maximum="65535"
+                            Minimum="1"
+                            SpinButtonPlacementMode="Hidden" />
+                    </local:SettingsRow>
+                    <local:SettingsRow
+                        Description="tr:Without encryption, others on your network could read your username and password."
+                        Header="tr:Encrypt the connection (TLS)">
+                        <Button
+                            x:Name="TlsHelp"
+                            AutomationProperties.Name="tr:How to configure TLS on the MQTT broker"
+                            Style="{StaticResource IconButtonStyle}"
+                            ToolTipService.ToolTip="tr:How to configure TLS on the MQTT broker">
+                            <FontIcon
+                                FontSize="16"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Glyph="&#xE9CE;" />
+                        </Button>
+                        <ToggleSwitch x:Name="MqttTls" />
+                    </local:SettingsRow>
+                    <local:SettingsRow
+                        Description="tr:Leave both fields blank if your broker allows anonymous access."
+                        Header="tr:Sign-in">
+                        <TextBox
+                            x:Name="MqttUser"
+                            Width="168"
+                            PlaceholderText="tr:Username" />
+                        <PasswordBox
+                            x:Name="MqttPassword"
+                            Width="168"
+                            PlaceholderText="tr:Password" />
+                    </local:SettingsRow>
+                    <Border Style="{StaticResource RowStyle}">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon
+                                x:Name="MqttConnected"
+                                VerticalAlignment="Center"
+                                FontSize="16"
+                                Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                Glyph="&#xE73E;" />
+                            <TextBlock
+                                x:Name="MqttStatus"
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                TextWrapping="Wrap" />
+                            <Button
+                                x:Name="MqttTest"
+                                Grid.Column="2"
+                                Content="tr:Test connection" />
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Expander
+                Padding="0"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch">
+                <Expander.Header>
+                    <Grid Margin="0,12" ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon FontSize="20" Glyph="&#xE713;" />
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock Text="tr:Advanced" />
+                            <TextBlock Style="{StaticResource DescriptionStyle}" Text="tr:Configure the sensor name, MQTT topics and remote control." />
+                        </StackPanel>
+                    </Grid>
+                </Expander.Header>
+                <StackPanel>
+                    <local:SettingsRow
+                        Description="tr:This name appears in Home Assistant."
+                        Header="tr:Sensor name">
+                        <TextBox x:Name="MqttEntity" Width="280" />
+                    </local:SettingsRow>
+                    <!-- TRANSLATORS: "<base>" stands for the "Base topic" field. Translate the word in the brackets, keep "/state". -->
+                    <local:SettingsRow
+                        Description="tr:BigPictureTV publishes the current mode to &lt;base&gt;/state."
+                        Header="tr:Base topic">
+                        <TextBox x:Name="MqttBaseTopic" Width="280" />
+                    </local:SettingsRow>
+                    <local:SettingsRow
+                        Description="tr:Use the same MQTT discovery prefix as in Home Assistant."
+                        Header="tr:Discovery prefix">
+                        <TextBox x:Name="MqttDiscovery" Width="280" />
+                    </local:SettingsRow>
+                    <local:SettingsRow
+                        Description="tr:Turn game mode on or off remotely."
+                        Header="tr:Allow commands from Home Assistant">
+                        <ToggleSwitch x:Name="MqttCommands" />
+                    </local:SettingsRow>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+    </Grid>
+</ScrollViewer>
