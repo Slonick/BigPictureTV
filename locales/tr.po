@@ -253,6 +253,10 @@ msgid "Could not check for updates"
 msgstr "Güncelleştirmeler denetlenemedi"
 
 #: src/ui/pages.rs
+msgid "Too many update checks. GitHub will allow the next one within an hour."
+msgstr "Çok fazla güncelleştirme denetimi yapıldı. GitHub bir saat içinde yenisine izin verecek."
+
+#: src/ui/pages.rs
 msgid "Could not verify the signature of update {new}. Your current version is still installed."
 msgstr "İmzası denetlenemediği için {new} güncelleştirmesi yüklenmedi. Geçerli sürüm korundu."
 

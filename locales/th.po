@@ -253,6 +253,10 @@ msgid "Could not check for updates"
 msgstr "ไม่สามารถตรวจหาการอัปเดตได้"
 
 #: src/ui/pages.rs
+msgid "Too many update checks. GitHub will allow the next one within an hour."
+msgstr "ตรวจหาการอัปเดตบ่อยเกินไป GitHub จะอนุญาตให้ตรวจหาครั้งถัดไปภายในหนึ่งชั่วโมง"
+
+#: src/ui/pages.rs
 msgid "Could not verify the signature of update {new}. Your current version is still installed."
 msgstr "ไม่ได้ติดตั้งการอัปเดต {new} เนื่องจากตรวจสอบลายเซ็นไม่ได้ และยังคงใช้เวอร์ชันปัจจุบัน"
 

@@ -3,7 +3,7 @@ use std::ffi::c_void;
 use windows::core::{w, PCWSTR};
 use windows::Win32::Networking::WinHttp::*;
 
-use super::wide;
+use super::{from_wide, wide};
 
 struct Handle(*mut c_void);
 
@@ -18,11 +18,25 @@ impl Drop for Handle {
 }
 
 pub const OK: u32 = 200;
-pub const NOT_FOUND: u32 = 404;
 
-/// The status and the body of the answer. `None` when there is no answer, or
-/// when it is longer than `limit`.
-pub fn get(host: &str, path: &str, limit: usize) -> Option<(u32, Vec<u8>)> {
+pub struct Answer {
+    pub status: u32,
+    /// Only read when the status is [`OK`].
+    pub body: Vec<u8>,
+    /// When GitHub starts counting requests anew, in seconds since 1970.
+    pub limit_reset: Option<u64>,
+}
+
+unsafe fn number_header(request: &Handle, name: PCWSTR) -> Option<u64> {
+    let mut text = [0u16; 32];
+    let mut size = std::mem::size_of_val(&text) as u32;
+    let buffer = Some(text.as_mut_ptr() as *mut c_void);
+    WinHttpQueryHeaders(request.0, WINHTTP_QUERY_CUSTOM, name, buffer, &mut size, std::ptr::null_mut()).ok()?;
+    from_wide(&text).parse().ok()
+}
+
+/// `None` when there is no answer, or when it is longer than `limit`.
+pub fn get(host: &str, path: &str, limit: usize) -> Option<Answer> {
     unsafe {
         let session = Handle(WinHttpOpen(
             w!("BigPictureTV"),
@@ -69,20 +83,21 @@ pub fn get(host: &str, path: &str, limit: usize) -> Option<(u32, Vec<u8>)> {
             std::ptr::null_mut(),
         )
         .ok()?;
+        let mut answer =
+            Answer { status, body: Vec::new(), limit_reset: number_header(&request, w!("x-ratelimit-reset")) };
         if status != OK {
-            return Some((status, Vec::new()));
+            return Some(answer);
         }
 
-        let mut body = Vec::new();
         let mut chunk = vec![0u8; 64 * 1024];
         loop {
             let mut read = 0u32;
             WinHttpReadData(request.0, chunk.as_mut_ptr() as *mut c_void, chunk.len() as u32, &mut read).ok()?;
             if read == 0 {
-                return Some((status, body));
+                return Some(answer);
             }
-            body.extend_from_slice(&chunk[..read as usize]);
-            if body.len() > limit {
+            answer.body.extend_from_slice(&chunk[..read as usize]);
+            if answer.body.len() > limit {
                 return None;
             }
         }

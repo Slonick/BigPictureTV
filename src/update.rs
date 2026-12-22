@@ -1,6 +1,6 @@
 use std::os::windows::io::AsRawHandle;
 use std::sync::Mutex;
-use std::time::Duration;
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use windows::core::{w, PCWSTR};
 use windows::Win32::Foundation::{CloseHandle, HANDLE, WAIT_OBJECT_0};
@@ -10,7 +10,7 @@ use windows::Win32::System::Threading::{
 
 use crate::program_file::{self, Failure};
 use crate::sys::{http, signature};
-use crate::version::{self, Release};
+use crate::version::{self, Latest, Release};
 use crate::{app, log, tray};
 
 const HOST: &str = "api.github.com";
@@ -25,12 +25,16 @@ pub enum State {
     Available(Release),
     Downloading(Release),
     CheckFailed,
+    /// GitHub accepts no more requests for now.
+    Limited,
     InstallFailed(Release),
-    /// The signature is missing or wrong.
+    /// The signature is wrong.
     NotGenuine(Release),
 }
 
 static STATE: Mutex<State> = Mutex::new(State::Idle);
+/// Until then the last answer is good enough.
+static NEXT_CHECK: Mutex<Option<Instant>> = Mutex::new(None);
 
 pub fn state() -> State {
     STATE.lock().unwrap().clone()
@@ -42,31 +46,40 @@ fn set_state(state: State) {
 }
 
 pub fn check() {
-    {
+    let next_check = NEXT_CHECK.lock().unwrap();
+    if next_check.is_some_and(|time| Instant::now() < time) {
+        return;
+    }
+    let before = {
         let mut state = STATE.lock().unwrap();
         if matches!(*state, State::Checking | State::Downloading(_)) {
             return;
         }
-        *state = State::Checking;
-    }
+        std::mem::replace(&mut *state, State::Checking)
+    };
     tray::post(tray::WM_UPDATE_CHANGED, 0);
-    std::thread::spawn(|| {
-        let answer = http::get(HOST, LATEST_RELEASE, 4 * 1024 * 1024);
-        let status = answer.as_ref().map_or(0, |(status, _)| *status);
-        let json = answer.and_then(|(_, body)| String::from_utf8(body).ok()).unwrap_or_default();
-        set_state(match version::parse_release(&json, DOWNLOADS) {
-            Some(release) if version::is_newer(&release.version, version::CURRENT) => {
-                log::info(&format!("Version {} is available", release.version));
-                State::Available(release)
+    std::thread::spawn(move || {
+        let (status, body, limit_reset) = http::get(HOST, LATEST_RELEASE, 4 * 1024 * 1024)
+            .map_or((0, Vec::new(), None), |answer| (answer.status, answer.body, answer.limit_reset));
+        let now = SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |time| time.as_secs());
+        let pause = Duration::from_secs(version::pause(status, limit_reset, now));
+        *NEXT_CHECK.lock().unwrap() = Some(Instant::now() + pause);
+
+        let state = match version::latest(status, &String::from_utf8_lossy(&body), limit_reset, DOWNLOADS) {
+            Latest::Release(release) if version::is_newer(&release.version, version::CURRENT) => State::Available(release),
+            Latest::Release(_) | Latest::NotReady => State::UpToDate,
+            Latest::Limited => State::Limited,
+            Latest::Unknown => State::CheckFailed,
+        };
+        if state != before {
+            match &state {
+                State::Available(release) => log::info(&format!("Version {} is available", release.version)),
+                State::Limited => log::warn("GitHub accepts no more update checks for now"),
+                State::CheckFailed => log::warn(&format!("Could not check for updates (status {status})")),
+                _ => {}
             }
-            Some(_) => State::UpToDate,
-            // Nothing has been released yet.
-            None if status == http::NOT_FOUND => State::UpToDate,
-            None => {
-                log::warn(&format!("Could not check for updates (status {status})"));
-                State::CheckFailed
-            }
-        });
+        }
+        set_state(state);
     });
 }
 
@@ -79,8 +92,8 @@ pub fn check_daily() {
 
 fn download(url: &str, limit: usize) -> Option<Vec<u8>> {
     let (host, path) = url.strip_prefix("https://")?.split_once('/')?;
-    let (status, body) = http::get(host, &format!("/{path}"), limit)?;
-    (status == http::OK).then_some(body)
+    let answer = http::get(host, &format!("/{path}"), limit)?;
+    (answer.status == http::OK).then_some(answer.body)
 }
 
 const STARTED: PCWSTR = w!("Local\\BigPictureTV.Started");
@@ -117,11 +130,7 @@ pub fn report_start() {
 }
 
 fn download_and_install(release: Release) {
-    let Some(signature_url) = &release.signature_url else {
-        log::warn("The update is not signed");
-        return set_state(State::NotGenuine(release));
-    };
-    let downloads = (download(&release.download_url, 200 * 1024 * 1024), download(signature_url, 64 * 1024));
+    let downloads = (download(&release.download_url, 200 * 1024 * 1024), download(&release.signature_url, 64 * 1024));
     let ((Some(data), Some(signature)), Ok(exe)) = (downloads, std::env::current_exe()) else {
         return set_state(State::InstallFailed(release));
     };

@@ -253,6 +253,10 @@ msgid "Could not check for updates"
 msgstr "업데이트를 확인하지 못했습니다"
 
 #: src/ui/pages.rs
+msgid "Too many update checks. GitHub will allow the next one within an hour."
+msgstr "업데이트를 너무 자주 확인했습니다. 1시간 이내에 GitHub에서 다시 확인할 수 있습니다."
+
+#: src/ui/pages.rs
 msgid "Could not verify the signature of update {new}. Your current version is still installed."
 msgstr "서명을 확인할 수 없어 {new} 업데이트를 설치하지 않았습니다. 현재 버전이 그대로 유지됩니다."
 

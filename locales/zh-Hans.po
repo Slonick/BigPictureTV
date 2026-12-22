@@ -253,6 +253,10 @@ msgid "Could not check for updates"
 msgstr "无法检查更新"
 
 #: src/ui/pages.rs
+msgid "Too many update checks. GitHub will allow the next one within an hour."
+msgstr "检查更新过于频繁。GitHub 将在一小时内允许下一次检查。"
+
+#: src/ui/pages.rs
 msgid "Could not verify the signature of update {new}. Your current version is still installed."
 msgstr "无法验证更新 {new} 的签名，因此未安装。已保留当前版本。"
 

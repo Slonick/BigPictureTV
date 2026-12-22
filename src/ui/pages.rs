@@ -357,6 +357,7 @@ pub fn refresh_update() -> Result<()> {
         UpdateState::Available(release) => tr("Version {version} is available").replace("{version}", &release.version),
         UpdateState::Downloading(release) => tr("Downloading version {version}…").replace("{version}", &release.version),
         UpdateState::CheckFailed => tr("Could not check for updates").to_string(),
+        UpdateState::Limited => tr("Too many update checks. GitHub will allow the next one within an hour.").to_string(),
         UpdateState::InstallFailed(_) => tr("Could not install the update").to_string(),
         UpdateState::NotGenuine(release) => {
             tr("Could not verify the signature of update {new}. Your current version is still installed.")

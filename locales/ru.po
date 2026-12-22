@@ -253,6 +253,10 @@ msgid "Could not check for updates"
 msgstr "Не удалось проверить обновления"
 
 #: src/ui/pages.rs
+msgid "Too many update checks. GitHub will allow the next one within an hour."
+msgstr "Слишком много проверок обновлений. GitHub разрешит следующую в течение часа."
+
+#: src/ui/pages.rs
 msgid "Could not verify the signature of update {new}. Your current version is still installed."
 msgstr "Обновление {new} не установлено, так как не удалось проверить его подпись. Оставлена текущая версия."
 
