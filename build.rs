@@ -1,4 +1,5 @@
-//! Puts the icon and the application manifest into the program file.
+//! Puts the icon, the version information and the application manifest into
+//! the program file.
 //!
 //! The usual way is a resource script compiled by a tool from the Windows SDK.
 //! The compiled format is simple, so it is written here directly and the
@@ -8,6 +9,7 @@ use std::path::Path;
 
 const RT_ICON: u16 = 3;
 const RT_GROUP_ICON: u16 = 14;
+const RT_VERSION: u16 = 16;
 const RT_MANIFEST: u16 = 24;
 const ENGLISH_US: u16 = 0x0409;
 
@@ -45,6 +47,71 @@ fn push_icon(out: &mut Vec<u8>, ico: &[u8], group_id: u16) {
         group.extend_from_slice(&image_id.to_le_bytes());
     }
     push_resource(out, RT_GROUP_ICON, group_id, &group);
+}
+
+/// One entry of the version information: its length, the length of the value,
+/// the kind of the value, the name, the value and the entries inside it.
+fn version_entry(name: &str, value: &[u8], is_text: bool, children: &[Vec<u8>]) -> Vec<u8> {
+    fn align(out: &mut Vec<u8>) {
+        while !out.len().is_multiple_of(4) {
+            out.push(0);
+        }
+    }
+    // The length of a text is counted in characters.
+    let value_length = if is_text { value.len() / 2 } else { value.len() };
+    let mut out = vec![0, 0];
+    out.extend_from_slice(&(value_length as u16).to_le_bytes());
+    out.extend_from_slice(&u16::from(is_text).to_le_bytes());
+    out.extend_from_slice(&utf16(name));
+    align(&mut out);
+    out.extend_from_slice(value);
+    for child in children {
+        align(&mut out);
+        out.extend_from_slice(child);
+    }
+    let length = out.len() as u16;
+    out[..2].copy_from_slice(&length.to_le_bytes());
+    out
+}
+
+fn utf16(text: &str) -> Vec<u8> {
+    text.encode_utf16().chain([0]).flat_map(u16::to_le_bytes).collect()
+}
+
+/// What Windows shows on the Details page of the file's properties.
+fn version_info(version: &str) -> Vec<u8> {
+    const UNICODE: u16 = 1200;
+
+    let mut numbers = version.split('.').map(|part| part.parse::<u32>().expect("a version like 1.2.3"));
+    let mut next = || numbers.next().unwrap_or(0);
+    let (high, low) = (next() << 16 | next(), next() << 16);
+    // VS_FIXEDFILEINFO: signature, structure version, file version, product
+    // version, flags mask, flags, Windows NT, program, subtype, date.
+    let fixed = [0xFEEF_04BD, 0x0001_0000, high, low, high, low, 0x3F, 0, 0x0004_0004, 1, 0, 0, 0];
+    let fixed: Vec<u8> = fixed.iter().flat_map(|number: &u32| number.to_le_bytes()).collect();
+
+    let texts = [
+        ("CompanyName", "Slonick"),
+        ("FileDescription", "BigPictureTV"),
+        ("FileVersion", version),
+        ("InternalName", "BigPictureTV"),
+        ("LegalCopyright", "Copyright \u{a9} Slonick. Licensed under GPL-3.0."),
+        ("OriginalFilename", "BigPictureTV.exe"),
+        ("ProductName", "BigPictureTV"),
+        ("ProductVersion", version),
+    ]
+    .map(|(name, value)| version_entry(name, &utf16(value), true, &[]));
+    let table = version_entry(&format!("{ENGLISH_US:04x}{UNICODE:04x}"), &[], true, &texts);
+    let language: Vec<u8> = [ENGLISH_US, UNICODE].iter().flat_map(|number| number.to_le_bytes()).collect();
+    version_entry(
+        "VS_VERSION_INFO",
+        &fixed,
+        false,
+        &[
+            version_entry("StringFileInfo", &[], true, &[table]),
+            version_entry("VarFileInfo", &[], true, &[version_entry("Translation", &language, false, &[])]),
+        ],
+    )
 }
 
 fn manifest(version: &str) -> String {
@@ -100,6 +167,7 @@ fn main() {
     let ico = std::fs::read("assets/app.ico").expect("assets/app.ico");
     push_icon(&mut resources, &ico, 1);
     let version = std::env::var("CARGO_PKG_VERSION").unwrap();
+    push_resource(&mut resources, RT_VERSION, 1, &version_info(&version));
     push_resource(&mut resources, RT_MANIFEST, 1, manifest(&version).as_bytes());
 
     let out_dir = std::env::var("OUT_DIR").unwrap();
